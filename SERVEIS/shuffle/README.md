@@ -1,3 +1,3 @@
 # Shuffle — SOAR
 
-Workflows, webhooks, aplicaciones, condiciones, acciones automatizadas y registro de ejecuciones.
+Workflows, webhooks, applications, conditions, automated actions, and execution logs.
