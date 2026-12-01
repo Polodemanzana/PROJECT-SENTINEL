@@ -1,3 +1,3 @@
-# Python — Integraciones propias
+# Python — Custom Integrations
 
-Código de integración con APIs, validación de entradas, gestión segura de credenciales, logs y pruebas. Los scripts reutilizables se publican también o se referencian desde ANEXOS/scripts/.
+Code for API integrations, input validation, secure credential management, logging, and tests. Reusable scripts should also be stored in, or referenced from, `ANEXOS/scripts/`.
