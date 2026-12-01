@@ -17,16 +17,16 @@ The project is developed by a team of four members. The goal is not to install i
 
 | Directory | Contents |
 |---|---|
-| [DOCUMENTACIO](DOCUMENTACIO/) | Project report, planning, team, and bibliography |
-| [ARQUITECTURA](ARQUITECTURA/) | Topology, logical design, networks, VLANs, and inventory |
-| [INFRAESTRUCTURA](INFRAESTRUCTURA/) | Proxmox, OPNsense, AD, DNS, servers, and HAProxy |
-| [SERVEIS](SERVEIS/) | SOC, detection, incident-management, and SOAR tools |
-| [INTEGRACIO](INTEGRACIO/) | Integrations, APIs, and response workflows |
-| [PROVES](PROVES/) | Attack scenarios, validation, and metrics |
-| [EVIDENCIES](EVIDENCIES/) | Screenshots, results, and evidence |
+| [DOCUMENTATION](DOCUMENTATION/) | Project report, planning, team, and bibliography |
+| [ARCHITECTURE](ARCHITECTURE/) | Topology, logical design, networks, VLANs, and inventory |
+| [INFRASTRUCTURE](INFRASTRUCTURE/) | Proxmox, OPNsense, AD, DNS, servers, and HAProxy |
+| [SERVICES](SERVICES/) | SOC, detection, incident-management, and SOAR tools |
+| [INTEGRATION](INTEGRATION/) | Integrations, APIs, and response workflows |
+| [TESTS](TESTS/) | Attack scenarios, validation, and metrics |
+| [EVIDENCE](EVIDENCE/) | Screenshots, results, and evidence |
 | [KUBERNETES-CLOUD](KUBERNETES-CLOUD/) | K3s, GitOps, and cloud-native security |
 | [DASHBOARD](DASHBOARD/) | Custom React + FastAPI dashboard |
-| [ANEXOS](ANEXOS/) | Scripts, sample configurations, and templates |
+| [APPENDICES](APPENDICES/) | Scripts, sample configurations, and templates |
 
 ## Work allocation
 
@@ -55,7 +55,7 @@ Controlled attack → detection (Suricata/Wazuh/Zeek) → investigation (TheHive
 - Do not upload passwords, tokens, private keys, private certificates, or personal data.
 - Use `.env.example` files with fictional values; never upload real `.env` files.
 - Do not publish configurations that expose credentials or sensitive information.
-- Keep reusable scripts and technical material in [ANEXOS](ANEXOS/).
+- Keep reusable scripts and technical material in [APPENDICES](APPENDICES/).
 - Run attack simulations only inside the isolated and authorised lab.
 
 **Status:** in development. The repository will be completed as components are deployed, integrated, and validated.
