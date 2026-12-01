@@ -1,10 +1,10 @@
-# 01 — Arquitectura
+# Architecture
 
-Diseño global de la empresa ficticia y de la plataforma de seguridad.
+Overall design of the fictional enterprise and its security platform.
 
-- `diagrames/`: topología general, componentes y flujos de información.
-- `xarxa/`: direccionamiento IP, VLAN, subredes, DMZ, routing y reglas de segmentación.
-- `inventari/`: inventario de máquinas, roles y recursos.
-- `fluxos/`: flujo de eventos desde la detección hasta la respuesta.
+- `diagrames/`: overall topology, components, and information flows.
+- `xarxa/`: IP addressing, VLANs, subnets, DMZ, routing, and segmentation rules.
+- `inventari/`: machine inventory, roles, and resources.
+- `fluxos/`: event flow from detection through to response.
 
-La arquitectura debe reflejar Proxmox, OPNsense, Active Directory/DNS, clientes Windows 11, servidores Linux, DMZ, máquina atacante, HAProxy y las plataformas SOC/Kubernetes.
+The architecture must represent Proxmox, OPNsense, Active Directory/DNS, Windows 11 clients, Linux servers, the DMZ, attacker machine, HAProxy, and the SOC/Kubernetes platforms.
