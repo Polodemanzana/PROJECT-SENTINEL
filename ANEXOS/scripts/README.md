@@ -1,14 +1,14 @@
-# Annexos — Scripts
+# Appendices — Scripts
 
-Guardeu aquí els scripts utilitzats al projecte, ordenats per tecnologia o funció.
+Store the scripts used in the project here, organised by technology or purpose.
 
-Estructura suggerida:
+Suggested structure:
 - `wazuh/`
 - `misp/`
 - `thehive-cortex/`
 - `shuffle/`
 - `cowrie/`
-- `infraestructura/`
-- `proves/`
+- `infrastructure/`
+- `tests/`
 
-Cada script ha d'indicar: identificador d'annex, objectiu, requisits, paràmetres, execució i resultat esperat. No inclogueu contrasenyes ni tokens.
+Each script must state its appendix identifier, purpose, requirements, parameters, execution procedure, and expected result. Do not include passwords or tokens.
