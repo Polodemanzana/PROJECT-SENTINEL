@@ -1,13 +1,13 @@
-# Infraestructura empresarial
+# Enterprise Infrastructure
 
-Construcción de la empresa ficticia y de la base virtualizada.
+Build the fictional enterprise and its virtualised foundation.
 
-- `proxmox/`: hipervisor, almacenamiento, bridges y redes virtuales.
-- `opnsense/`: firewall, routing, NAT y políticas entre segmentos.
-- `active-directory-dns/`: Windows Server, dominio, AD DS y DNS.
-- `clientes-windows/`: estaciones Windows 11.
-- `servidores-linux/`: servidores y servicios GNU/Linux.
-- `haproxy/`: balanceador de carga y proxy inverso.
-- `ansible/`: automatización de configuración de infraestructura.
+- `proxmox/`: hypervisor, storage, bridges, and virtual networks.
+- `opnsense/`: firewall, routing, NAT, and inter-segment policies.
+- `active-directory-dns/`: Windows Server, domain, AD DS, and DNS.
+- `clientes-windows/`: Windows 11 workstations.
+- `servidores-linux/`: GNU/Linux servers and services.
+- `haproxy/`: load balancer and reverse proxy.
+- `ansible/`: infrastructure configuration automation.
 
-Los detalles de VLAN, subredes y DMZ se describen en `../ARQUITECTURA/xarxa/`.
+VLAN, subnet, and DMZ details are documented in `../ARQUITECTURA/xarxa/`.
