@@ -1,61 +1,61 @@
 # PROJECT SENTINEL
 
-**Plataforma integrada SOC + SOAR + Kubernetes Security**, desplegada sobre Proxmox para simular una empresa, generar escenarios de ataque controlados, detectar amenazas, investigar incidentes y automatizar respuestas.
+**Integrated SOC + SOAR + Kubernetes Security platform**, deployed on Proxmox to simulate an enterprise environment, generate controlled attack scenarios, detect threats, investigate incidents, and automate responses.
 
-El proyecto está desarrollado por un equipo de cuatro integrantes. El objetivo no es instalar herramientas aisladas, sino integrarlas en un flujo común de detección, análisis, respuesta y visualización.
+The project is developed by a team of four members. The goal is not to install isolated tools, but to integrate them into a common detection, analysis, response, and visualisation workflow.
 
-## Bloques del proyecto
+## Project areas
 
-1. **Infraestructura empresarial y redes:** Proxmox VE, OPNsense, Active Directory, DNS, clientes Windows 11, servidores Linux, VLAN, DMZ, máquina atacante y HAProxy.
-2. **SOC y detección:** Wazuh, Suricata, Zeek y Cowrie.
-3. **Gestión de incidentes y SOAR:** TheHive, Cortex, MISP, Shuffle y scripts Python/API.
-4. **Kubernetes y Cloud Security:** K3s, Argo CD, Falco, Trivy, Kyverno, Prometheus, Grafana y Loki.
-5. **Dashboard propio:** frontend React y backend Python/FastAPI para centralizar el estado de seguridad.
-6. **Integración y validación:** flujos entre herramientas, escenarios de ataque, métricas MTTD/MTTR y evidencias.
+1. **Enterprise infrastructure and networking:** Proxmox VE, OPNsense, Active Directory, DNS, Windows 11 clients, Linux servers, VLANs, DMZ, attacker machine, and HAProxy.
+2. **SOC and detection:** Wazuh, Suricata, Zeek, and Cowrie.
+3. **Incident management and SOAR:** TheHive, Cortex, MISP, Shuffle, and Python scripts/APIs.
+4. **Kubernetes and Cloud Security:** K3s, Argo CD, Falco, Trivy, Kyverno, Prometheus, Grafana, and Loki.
+5. **Custom dashboard:** React frontend and Python/FastAPI backend to centralise security status.
+6. **Integration and validation:** workflows between tools, attack scenarios, MTTD/MTTR metrics, and evidence.
 
-## Estructura del repositorio
+## Repository structure
 
-| Directorio | Contenido |
+| Directory | Contents |
 |---|---|
-| [DOCUMENTACIO](DOCUMENTACIO/) | Memoria, planificación, equipo y bibliografía |
-| [ARQUITECTURA](ARQUITECTURA/) | Topología, diseño lógico, redes, VLAN e inventario |
-| [INFRAESTRUCTURA](INFRAESTRUCTURA/) | Proxmox, OPNsense, AD, DNS, servidores y HAProxy |
-| [SERVEIS](SERVEIS/) | Herramientas SOC, detección, incidentes y SOAR |
-| [INTEGRACIO](INTEGRACIO/) | Integraciones, APIs y flujos de respuesta |
-| [PROVES](PROVES/) | Escenarios de ataque, validación y métricas |
-| [EVIDENCIES](EVIDENCIES/) | Capturas, resultados y evidencias |
-| [KUBERNETES-CLOUD](KUBERNETES-CLOUD/) | K3s, GitOps y seguridad cloud-native |
-| [DASHBOARD](DASHBOARD/) | Dashboard propio React + FastAPI |
-| [ANEXOS](ANEXOS/) | Scripts, configuraciones de ejemplo y plantillas |
+| [DOCUMENTACIO](DOCUMENTACIO/) | Project report, planning, team, and bibliography |
+| [ARQUITECTURA](ARQUITECTURA/) | Topology, logical design, networks, VLANs, and inventory |
+| [INFRAESTRUCTURA](INFRAESTRUCTURA/) | Proxmox, OPNsense, AD, DNS, servers, and HAProxy |
+| [SERVEIS](SERVEIS/) | SOC, detection, incident-management, and SOAR tools |
+| [INTEGRACIO](INTEGRACIO/) | Integrations, APIs, and response workflows |
+| [PROVES](PROVES/) | Attack scenarios, validation, and metrics |
+| [EVIDENCIES](EVIDENCIES/) | Screenshots, results, and evidence |
+| [KUBERNETES-CLOUD](KUBERNETES-CLOUD/) | K3s, GitOps, and cloud-native security |
+| [DASHBOARD](DASHBOARD/) | Custom React + FastAPI dashboard |
+| [ANEXOS](ANEXOS/) | Scripts, sample configurations, and templates |
 
-## Reparto de trabajo
+## Work allocation
 
-- **Integrante 1 — Infraestructura y redes:** Proxmox, OPNsense, VLAN, AD/DNS, servidores, HAProxy y Ansible.
-- **Integrante 2 — SOC y detección:** Wazuh, Suricata, Zeek, Cowrie y reglas de detección.
-- **Integrante 3 — Incidentes y SOAR:** TheHive, Cortex, MISP, Shuffle, Python e integraciones API.
-- **Integrante 4 — Kubernetes, Cloud Security y dashboard:** K3s, Argo CD, Falco, Trivy, Kyverno, Prometheus, Grafana, Loki y dashboard propio.
+- **Member 1 — Infrastructure and networking:** Proxmox, OPNsense, VLANs, AD/DNS, servers, HAProxy, and Ansible.
+- **Member 2 — SOC and detection:** Wazuh, Suricata, Zeek, Cowrie, and detection rules.
+- **Member 3 — Incidents and SOAR:** TheHive, Cortex, MISP, Shuffle, Python, and API integrations.
+- **Member 4 — Kubernetes, Cloud Security, and dashboard:** K3s, Argo CD, Falco, Trivy, Kyverno, Prometheus, Grafana, Loki, and the custom dashboard.
 
-La integración, las pruebas y la documentación son responsabilidad compartida de los cuatro integrantes.
+Integration, testing, and documentation are shared responsibilities across all four members.
 
-## Flujo de referencia
+## Reference workflow
 
-Ataque controlado → detección (Suricata/Wazuh/Zeek) → investigación (TheHive/Cortex/MISP) → automatización (Shuffle/Python) → contención (por ejemplo, OPNsense) → actualización del dashboard → registro de evidencias y métricas.
+Controlled attack → detection (Suricata/Wazuh/Zeek) → investigation (TheHive/Cortex/MISP) → automation (Shuffle/Python) → containment (for example, OPNsense) → dashboard update → evidence and metrics recording.
 
-## Objetivos y métricas
+## Objectives and metrics
 
-- Detectar ataques y comportamientos sospechosos.
-- Investigar y gestionar incidentes.
-- Enriquecer indicadores de compromiso.
-- Automatizar respuestas bajo condiciones controladas.
-- Monitorizar la seguridad de Kubernetes.
-- Medir MTTD, MTTR, porcentaje de detección y falsos positivos.
+- Detect attacks and suspicious behaviour.
+- Investigate and manage incidents.
+- Enrich indicators of compromise.
+- Automate responses under controlled conditions.
+- Monitor Kubernetes security.
+- Measure MTTD, MTTR, detection rate, and false positives.
 
-## Buenas prácticas
+## Good practices
 
-- No subir contraseñas, tokens, claves privadas, certificados privados ni datos personales.
-- Utilizar archivos `.env.example` con valores ficticios; no subir los `.env` reales.
-- No publicar configuraciones que expongan credenciales o información sensible.
-- Mantener scripts y material técnico reutilizable en [ANEXOS](ANEXOS/).
-- Realizar las simulaciones de ataque únicamente dentro del laboratorio aislado y autorizado.
+- Do not upload passwords, tokens, private keys, private certificates, or personal data.
+- Use `.env.example` files with fictional values; never upload real `.env` files.
+- Do not publish configurations that expose credentials or sensitive information.
+- Keep reusable scripts and technical material in [ANEXOS](ANEXOS/).
+- Run attack simulations only inside the isolated and authorised lab.
 
-**Estado:** en desarrollo. La estructura se irá completando conforme se desplieguen, integren y validen los componentes.
+**Status:** in development. The repository will be completed as components are deployed, integrated, and validated.
