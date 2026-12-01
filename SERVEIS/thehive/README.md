@@ -1,3 +1,3 @@
-# TheHive — Gestión de incidentes
+# TheHive — Incident Management
 
-Organizaciones, usuarios, casos, tareas, observables, alertas e integración con Cortex/MISP.
+Organisations, users, cases, tasks, observables, alerts, and integration with Cortex/MISP.
