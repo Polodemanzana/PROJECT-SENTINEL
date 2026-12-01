@@ -1,3 +1,3 @@
 # Trivy
 
-Escaneo de imágenes, dependencias y configuraciones; resultados y tratamiento de vulnerabilidades.
+Scanning images, dependencies, and configurations; reporting and handling vulnerabilities.
