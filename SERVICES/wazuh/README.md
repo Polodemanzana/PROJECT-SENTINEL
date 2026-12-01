@@ -59,13 +59,8 @@ Document at least the following:
 
 ## Installation and Deployment
 
-The following documentation describes the deployment of Wazuh
-All-in-One on Ubuntu Server 24.04 LTS.
-
-- [Wazuh All-in-One Installation](INSTALLATION.md)
+- [Wazuh Installation Guide (PDF)](INSTALLATION.pdf)
 - [Official Documentation and Sources](SOURCES.md)
-
-## Evidence
 
 Installation and validation screenshots are available in
 [EVIDENCE/wazuh](../../EVIDENCE/wazuh/).
