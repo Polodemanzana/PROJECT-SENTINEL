@@ -1,3 +1,3 @@
 # MISP — Threat Intelligence
 
-Instalación, feeds, eventos, atributos, taxonomías, API e integración con TheHive/Cortex.
+Installation, feeds, events, attributes, taxonomies, API, and integration with TheHive/Cortex.
