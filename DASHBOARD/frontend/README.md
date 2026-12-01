@@ -1,3 +1,3 @@
 # Frontend — React
 
-Aplicación web, componentes, vistas, autenticación y visualización de datos. No incluir tokens ni secretos.
+Web application, components, views, authentication, and data visualisation. Do not include tokens or secrets.
