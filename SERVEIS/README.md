@@ -1,4 +1,4 @@
-# 03 — Servicios SOC, detección y respuesta
+# Servicios SOC, detección y respuesta
 
 Esta sección documenta las herramientas del SOC y SOAR. Cada herramienta tendrá su propia carpeta con instalación, configuración, puertos, requisitos, pruebas, incidencias e integración.
 
@@ -19,4 +19,4 @@ Esta sección documenta las herramientas del SOC y SOAR. Cada herramienta tendr�
 - `shuffle/`: workflows SOAR.
 - `python/`: scripts propios e integraciones mediante APIs.
 
-La integración de estas herramientas se documenta en [04-INTEGRACIO](../04-INTEGRACIO/). La seguridad Kubernetes se documenta separadamente en [07-KUBERNETES-CLOUD](../07-KUBERNETES-CLOUD/).
+La integración de estas herramientas se documenta en [INTEGRACIO](../INTEGRACIO/). La seguridad Kubernetes se documenta separadamente en [KUBERNETES-CLOUD](../KUBERNETES-CLOUD/).
