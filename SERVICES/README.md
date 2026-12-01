@@ -19,4 +19,4 @@ This section documents the SOC and SOAR tools. Each tool has its own folder for 
 - `shuffle/`: SOAR workflows.
 - `python/`: custom scripts and API integrations.
 
-The integration of these tools is documented in [INTEGRACIO](../INTEGRACIO/). Kubernetes security is documented separately in [KUBERNETES-CLOUD](../KUBERNETES-CLOUD/).
+The integration of these tools is documented in [INTEGRATION](../INTEGRATION/). Kubernetes security is documented separately in [KUBERNETES-CLOUD](../KUBERNETES-CLOUD/).
