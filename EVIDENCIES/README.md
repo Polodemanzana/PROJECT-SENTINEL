@@ -1,8 +1,8 @@
-# 06 — Evidències
+# Evidence
 
-Emmagatzemeu captures, sortides de proves i evidències que acreditin el funcionament.
+Store screenshots, test outputs, and evidence demonstrating that the system works.
 
-Organitzeu-les per servei o escenari. Feu servir noms descriptius, per exemple:
+Organise files by service or scenario. Use descriptive filenames, for example:
 `2026-12-01_wazuh_agent_dc01.png`.
 
-Eviteu captures que mostrin contrasenyes, tokens, claus o informació sensible.
+Avoid screenshots that reveal passwords, tokens, keys, or sensitive information.
