@@ -1,5 +1,5 @@
-# Annexos — Configuracions
+# Appendices — Configurations
 
-Plantilles de configuració, exemples de fitxers YAML/JSON i configuracions de serveis anonimitzades.
+Configuration templates, YAML/JSON file examples, and anonymised service configurations.
 
-Utilitzeu noms com `config.example.yml`. Substituïu credencials, dominis interns sensibles i adreces que no s'hagin de publicar per valors ficticis.
+Use names such as `config.example.yml`. Replace credentials, sensitive internal domains, and addresses that should not be published with fictional values.
