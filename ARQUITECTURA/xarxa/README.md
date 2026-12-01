@@ -1,3 +1,3 @@
-# Disseny de xarxa
+# Network Design
 
-Documenteu VLAN, subxarxes, direccionament IP, gateways, DNS, DMZ, routing, polítiques OPNsense i aïllament de la màquina atacant.
+Document VLANs, subnets, IP addressing, gateways, DNS, DMZ, routing, OPNsense policies, and isolation of the attacker machine.
