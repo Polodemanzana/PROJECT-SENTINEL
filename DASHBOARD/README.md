@@ -1,9 +1,9 @@
-# 08 — Dashboard propio PROJECT SENTINEL
+# PROJECT SENTINEL Custom Dashboard
 
-Interfaz centralizada para consultar alertas, incidentes, IP bloqueadas, estado de agentes Wazuh, actividad Suricata, estado de servidores y clúster Kubernetes, eventos Falco y métricas MTTD/MTTR.
+A centralised interface for viewing alerts, incidents, blocked IP addresses, Wazuh agent status, Suricata activity, server and Kubernetes cluster status, Falco events, and MTTD/MTTR metrics.
 
-Arquitectura prevista:
+Planned architecture:
 - `frontend/`: React.
 - `backend/`: Python + FastAPI.
-- `integraciones/`: clientes y adaptadores para APIs de las herramientas.
-- `diseno/`: wireframes, vistas y decisiones de interfaz.
+- `integraciones/`: API clients and adapters for the project tools.
+- `diseno/`: wireframes, views, and interface design decisions.
