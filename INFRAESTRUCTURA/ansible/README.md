@@ -1,3 +1,3 @@
 # Ansible
 
-Inventario, playbooks y roles para automatizar configuración de infraestructura. Los vaults y secretos no se publican.
+Inventory, playbooks, and roles for automating infrastructure configuration. Vault files and secrets must not be published.
