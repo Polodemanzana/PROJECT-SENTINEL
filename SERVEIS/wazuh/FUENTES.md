@@ -1,115 +1,115 @@
-# Fuentes de información — Wazuh
+# Wazuh Information Sources
 
-Documento de referencia para diseñar, desplegar, administrar, integrar y validar Wazuh dentro de PROJECT SENTINEL.
+Reference document for designing, deploying, administering, integrating, and validating Wazuh within PROJECT SENTINEL.
 
-**Criterio de uso:** priorizar la documentación oficial de Wazuh y consultar siempre la documentación correspondiente a la misma versión instalada. Las páginas bajo `/current/` pueden cambiar con las nuevas versiones. Fecha de consulta inicial: 1 de diciembre de 2026.
+**Usage guideline:** prioritise official Wazuh documentation and always consult the documentation matching the installed version. Pages under `/current/` may change with new releases. Initial access date: 1 December 2026.
 
-## 1. Documentación principal y arquitectura
+## 1. Main Documentation and Architecture
 
-| Tema | Fuente | Uso en el proyecto |
+| Topic | Source | Use in the project |
 |---|---|---|
-| Portal oficial de documentación | [Wazuh Documentation](https://documentation.wazuh.com/current/) | Índice general y referencia técnica. |
-| Introducción | [Getting started](https://documentation.wazuh.com/current/getting-started/index.html) | Conceptos, capacidades y primeros pasos. |
-| Arquitectura | [Wazuh architecture](https://documentation.wazuh.com/current/getting-started/architecture.html) | Flujo Agent → Server → Indexer → Dashboard y puertos de comunicación. |
-| Componentes | [Wazuh components](https://documentation.wazuh.com/current/getting-started/components/index.html) | Funciones del agente, servidor, indexador y dashboard. |
-| Wazuh Server | [Wazuh server component](https://documentation.wazuh.com/current/getting-started/components/wazuh-server.html) | Análisis de eventos, reglas y alertas. |
-| Wazuh Indexer | [Wazuh indexer component](https://documentation.wazuh.com/current/getting-started/components/wazuh-indexer.html) | Indexación y almacenamiento de alertas. |
-| Wazuh Dashboard | [Wazuh dashboard component](https://documentation.wazuh.com/current/getting-started/components/wazuh-dashboard.html) | Visualización, gestión de agentes y administración. |
+| Official documentation portal | [Wazuh Documentation](https://documentation.wazuh.com/current/) | Índice general y referencia técnica. |
+| Introduction | [Getting started](https://documentation.wazuh.com/current/getting-started/index.html) | Conceptos, capacidades y primeros pasos. |
+| Architecture | [Wazuh architecture](https://documentation.wazuh.com/current/getting-started/architecture.html) | Flujo Agent → Server → Indexer → Dashboard y puertos de comunicación. |
+| Components | [Wazuh components](https://documentation.wazuh.com/current/getting-started/components/index.html) | Funciones del agente, servidor, indexador y dashboard. |
+| Wazuh Server | [Wazuh server component](https://documentation.wazuh.com/current/getting-started/components/wazuh-server.html) | Event analysis, rules, and alerts. |
+| Wazuh Indexer | [Wazuh indexer component](https://documentation.wazuh.com/current/getting-started/components/wazuh-indexer.html) | Alert indexing and storage. |
+| Wazuh Dashboard | [Wazuh dashboard component](https://documentation.wazuh.com/current/getting-started/components/wazuh-dashboard.html) | Visualisation, agent management, and administration. |
 
-## 2. Instalación, requisitos y mantenimiento
+## 2. Installation, Requirements, and Maintenance
 
-| Tema | Fuente | Uso en el proyecto |
+| Topic | Source | Use in the project |
 |---|---|---|
-| Guía rápida All-in-One | [Quickstart](https://documentation.wazuh.com/current/quickstart.html) | Instalación de laboratorio con los componentes centrales en un único servidor. |
-| Guía completa | [Installation guide](https://documentation.wazuh.com/current/installation-guide/index.html) | Instalación paso a paso, despliegues distribuidos y agentes. |
-| Requisitos | [Quickstart — requirements](https://documentation.wazuh.com/current/quickstart.html) | Comprobar CPU, RAM, almacenamiento y sistemas compatibles antes de ampliar el laboratorio. |
-| Actualizaciones | [Upgrade guide](https://documentation.wazuh.com/current/upgrade-guide/index.html) | Actualizar componentes centrales y agentes de forma controlada. |
-| Copias de seguridad | [Backup guide](https://documentation.wazuh.com/current/user-manual/backup/index.html) | Respaldar y restaurar componentes centrales y agentes. |
-| Solución de problemas | [Troubleshooting](https://documentation.wazuh.com/current/user-manual/troubleshooting/index.html) | Diagnosticar fallos de instalación, comunicación y servicios. |
+| All-in-One quickstart | [Quickstart](https://documentation.wazuh.com/current/quickstart.html) | Lab installation with all central components on a single server. |
+| Full guide | [Installation guide](https://documentation.wazuh.com/current/installation-guide/index.html) | Step-by-step installation, distributed deployments, and agents. |
+| Requirements | [Quickstart — requirements](https://documentation.wazuh.com/current/quickstart.html) | Check CPU, RAM, storage, and supported operating systems before expanding the lab. |
+| Upgrades | [Upgrade guide](https://documentation.wazuh.com/current/upgrade-guide/index.html) | Upgrade central components and agents in a controlled manner. |
+| Backups | [Backup guide](https://documentation.wazuh.com/current/user-manual/backup/index.html) | Back up and restore central components and agents. |
+| Troubleshooting | [Troubleshooting](https://documentation.wazuh.com/current/user-manual/troubleshooting/index.html) | Diagnose installation, communication, and service issues. |
 
-## 3. Agentes y endpoints Windows/Linux
+## 3. Windows/Linux Agents and Endpoints
 
-| Tema | Fuente | Uso en el proyecto |
+| Topic | Source | Use in the project |
 |---|---|---|
-| Instalación de agentes | [Wazuh agent installation](https://documentation.wazuh.com/current/installation-guide/wazuh-agent/index.html) | Instalar el agente en Windows Server, Windows 11 y servidores Linux. |
-| Administración de agentes | [Wazuh agent — user manual](https://documentation.wazuh.com/current/user-manual/agent/index.html) | Alta, registro, conexión, estado y administración de agentes. |
-| Registro/enrolamiento | [Agent enrollment](https://documentation.wazuh.com/current/user-manual/agent/agent-enrollment/index.html) | Registrar endpoints en el Manager y resolver problemas de enrolamiento. |
-| Configuración centralizada | [Centralized configuration (agent.conf)](https://documentation.wazuh.com/current/user-manual/reference/centralized-configuration.html) | Aplicar configuraciones comunes a grupos de agentes desde el servidor. |
-| Configuración local | [Local configuration (ossec.conf)](https://documentation.wazuh.com/current/user-manual/reference/ossec-conf/index.html) | Configurar módulos y fuentes de logs en cada endpoint. |
+| Instalación de agentes | [Wazuh agent installation](https://documentation.wazuh.com/current/installation-guide/wazuh-agent/index.html) | Install the agent on Windows Server, Windows 11, and Linux servers. |
+| Administración de agentes | [Wazuh agent — user manual](https://documentation.wazuh.com/current/user-manual/agent/index.html) | Agent deployment, enrolment, connectivity, status, and management. |
+| Registro/enrolamiento | [Agent enrollment](https://documentation.wazuh.com/current/user-manual/agent/agent-enrollment/index.html) | Enrol endpoints with the Manager and troubleshoot enrolment issues. |
+| Configuración centralizada | [Centralized configuration (agent.conf)](https://documentation.wazuh.com/current/user-manual/reference/centralized-configuration.html) | Apply common configurations to agent groups from the server. |
+| Configuración local | [Local configuration (ossec.conf)](https://documentation.wazuh.com/current/user-manual/reference/ossec-conf/index.html) | Configure modules and log sources on each endpoint. |
 
-## 4. Capacidades de detección y monitorización
+## 4. Detection and Monitoring Capabilities
 
-| Capacidad | Fuente | Aplicación en PROJECT SENTINEL |
+| Capability | Source | Application in PROJECT SENTINEL |
 |---|---|---|
-| Visión general de capacidades | [Capabilities](https://documentation.wazuh.com/current/user-manual/capabilities/index.html) | Referencia central para activar y configurar los módulos. |
-| Recogida de logs | [Log data collection](https://documentation.wazuh.com/current/user-manual/capabilities/log-data-collection/index.html) | Recoger eventos de Windows, Linux y aplicaciones. |
-| Recepción Syslog | [Configuring syslog](https://documentation.wazuh.com/current/user-manual/capabilities/log-data-collection/syslog.html) | Recibir registros de OPNsense, Suricata u otros dispositivos compatibles. |
-| File Integrity Monitoring | [FIM](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/index.html) | Detectar creación, modificación y eliminación de archivos críticos. |
-| Security Configuration Assessment | [SCA](https://documentation.wazuh.com/current/user-manual/capabilities/sec-config-assessment/index.html) | Comprobar configuraciones inseguras y medidas de hardening. |
-| Detección de vulnerabilidades | [Vulnerability detection](https://documentation.wazuh.com/current/user-manual/capabilities/vulnerability-detection/index.html) | Identificar software vulnerable en endpoints inventariados. |
-| Inventario de sistemas | [System inventory](https://documentation.wazuh.com/current/user-manual/capabilities/system-inventory/index.html) | Recopilar sistema operativo, paquetes, procesos y otros datos del endpoint. |
-| Monitorización de contenedores | [Container security](https://documentation.wazuh.com/current/user-manual/capabilities/container-security/index.html) | Investigar la monitorización de Docker como apoyo al bloque de contenedores. |
-| Respuesta activa | [Active Response](https://documentation.wazuh.com/current/user-manual/capabilities/active-response/index.html) | Ejecutar acciones automáticas ante alertas seleccionadas, con controles de seguridad. |
+| Capabilities overview | [Capabilities](https://documentation.wazuh.com/current/user-manual/capabilities/index.html) | Main reference for enabling and configuring modules. |
+| Log collection | [Log data collection](https://documentation.wazuh.com/current/user-manual/capabilities/log-data-collection/index.html) | Collect events from Windows, Linux, and applications. |
+| Syslog reception | [Configuring syslog](https://documentation.wazuh.com/current/user-manual/capabilities/log-data-collection/syslog.html) | Receive logs from OPNsense, Suricata, or other supported devices. |
+| File Integrity Monitoring | [FIM](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/index.html) | Detect the creation, modification, and deletion of critical files. |
+| Security Configuration Assessment | [SCA](https://documentation.wazuh.com/current/user-manual/capabilities/sec-config-assessment/index.html) | Check insecure configurations and hardening measures. |
+| Vulnerability detection | [Vulnerability detection](https://documentation.wazuh.com/current/user-manual/capabilities/vulnerability-detection/index.html) | Identify vulnerable software on inventoried endpoints. |
+| System inventory | [System inventory](https://documentation.wazuh.com/current/user-manual/capabilities/system-inventory/index.html) | Collect operating-system, package, process, and other endpoint data. |
+| Container monitoring | [Container security](https://documentation.wazuh.com/current/user-manual/capabilities/container-security/index.html) | Explore Docker monitoring as part of the container-security workstream. |
+| Respuesta activa | [Active Response](https://documentation.wazuh.com/current/user-manual/capabilities/active-response/index.html) | Execute automated actions for selected alerts, with safety controls. |
 
-## 5. Reglas, decoders y análisis de eventos
+## 5. Rules, Decoders, and Event Analysis
 
-| Tema | Fuente | Uso en el proyecto |
+| Topic | Source | Use in the project |
 |---|---|---|
-| Motor de análisis | [Data analysis](https://documentation.wazuh.com/current/user-manual/ruleset/index.html) | Entender el flujo de recogida, decodificación, reglas y generación de alertas. |
-| Reglas | [Rules](https://documentation.wazuh.com/current/user-manual/ruleset/rules/index.html) | Consultar reglas existentes y crear reglas propias para los escenarios de ataque. |
-| Decoders | [Decoders](https://documentation.wazuh.com/current/user-manual/ruleset/decoders/index.html) | Interpretar logs de servicios y herramientas externas. |
-| Prueba de reglas | [Wazuh-logtest](https://documentation.wazuh.com/current/user-manual/ruleset/testing.html) | Validar decoders y reglas antes de incorporarlos al entorno. |
-| MITRE ATT&CK | [MITRE ATT&CK mapping](https://documentation.wazuh.com/current/user-manual/ruleset/mitre.html) | Relacionar alertas y técnicas detectadas con MITRE ATT&CK. |
+| Analysis engine | [Data analysis](https://documentation.wazuh.com/current/user-manual/ruleset/index.html) | Understand the collection, decoding, rule evaluation, and alert-generation workflow. |
+| Reglas | [Rules](https://documentation.wazuh.com/current/user-manual/ruleset/rules/index.html) | Review existing rules and create custom rules for the attack scenarios. |
+| Decoders | [Decoders](https://documentation.wazuh.com/current/user-manual/ruleset/decoders/index.html) | Interpret logs from services and external tools. |
+| Rule testing | [Wazuh-logtest](https://documentation.wazuh.com/current/user-manual/ruleset/testing.html) | Validate decoders and rules before adding them to the environment. |
+| MITRE ATT&CK | [MITRE ATT&CK mapping](https://documentation.wazuh.com/current/user-manual/ruleset/mitre.html) | Map alerts and detected techniques to MITRE ATT&CK. |
 
-## 6. API e integración con el resto del SOC
+## 6. API and Integration with the SOC
 
-| Tema | Fuente | Uso en el proyecto |
+| Topic | Source | Use in the project |
 |---|---|---|
-| API REST | [Wazuh server API](https://documentation.wazuh.com/current/user-manual/api/index.html) | Consultar alertas, agentes, estado, inventario y gestionar acciones desde el dashboard propio. |
-| Referencia de endpoints | [API reference](https://documentation.wazuh.com/current/user-manual/api/reference.html) | Consultar parámetros y operaciones disponibles. |
-| Integración con APIs externas | [External API integration](https://documentation.wazuh.com/current/user-manual/manager/integration-with-external-apis.html) | Enviar alertas desde Wazuh a Shuffle u otros sistemas compatibles. |
-| Integración Shuffle | [Wazuh — Shuffle integration](https://documentation.wazuh.com/current/user-manual/manager/integration-with-external-apis.html#shuffle) | Enviar alertas a workflows SOAR mediante webhook. |
-| Integración MISP | [Threat hunting](https://documentation.wazuh.com/current/getting-started/use-cases/threat-hunting.html) | Referencia de enriquecimiento de alertas con indicadores de compromiso. |
-| Integración IDS de red | [Network IDS integration](https://documentation.wazuh.com/current/proof-of-concept-guide/integrate-network-ids.html) | Incorporar eventos de herramientas IDS al análisis de Wazuh. |
+| API REST | [Wazuh server API](https://documentation.wazuh.com/current/user-manual/api/index.html) | Query alerts, agents, status, and inventory, and manage actions from the custom dashboard. |
+| Referencia de endpoints | [API reference](https://documentation.wazuh.com/current/user-manual/api/reference.html) | Review available parameters and operations. |
+| Integración con APIs externas | [External API integration](https://documentation.wazuh.com/current/user-manual/manager/integration-with-external-apis.html) | Send alerts from Wazuh to Shuffle or other compatible systems. |
+| Integración Shuffle | [Wazuh — Shuffle integration](https://documentation.wazuh.com/current/user-manual/manager/integration-with-external-apis.html#shuffle) | Send alerts to SOAR workflows through a webhook. |
+| Integración MISP | [Threat hunting](https://documentation.wazuh.com/current/getting-started/use-cases/threat-hunting.html) | Reference for enriching alerts with indicators of compromise. |
+| Integración IDS de red | [Network IDS integration](https://documentation.wazuh.com/current/proof-of-concept-guide/integrate-network-ids.html) | Incorporate events from IDS tools into Wazuh analysis. |
 
-## 7. Casos prácticos para validar el laboratorio
+## 7. Practical Use Cases for Lab Validation
 
-| Caso | Fuente | Prueba propuesta |
+| Use case | Source | Proposed test |
 |---|---|---|
-| Fuerza bruta | [Detecting a brute-force attack](https://documentation.wazuh.com/current/proof-of-concept-guide/detecting-brute-force-attack.html) | Generar intentos de autenticación fallidos controlados y comprobar la alerta. |
-| Modificación de archivos | [FIM use cases](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/use-cases.html) | Modificar un archivo supervisado y verificar el evento. |
-| Detección de vulnerabilidades | [Vulnerability detection](https://documentation.wazuh.com/current/user-manual/capabilities/vulnerability-detection/index.html) | Comprobar el inventario y las vulnerabilidades reportadas. |
-| Integración IDS | [Network IDS integration](https://documentation.wazuh.com/current/proof-of-concept-guide/integrate-network-ids.html) | Enviar eventos IDS y verificar su análisis en Wazuh. |
-| Ejecución de comandos sospechosos | [Monitoring execution of malicious commands](https://documentation.wazuh.com/current/proof-of-concept-guide/monitoring-malicious-commands.html) | Ejecutar comandos de prueba no destructivos y comprobar la detección. |
-| Respuesta automática | [Active Response use cases](https://documentation.wazuh.com/current/user-manual/capabilities/active-response/active-response.html) | Validar una respuesta en un entorno aislado antes de conectarla con el firewall. |
+| Brute force | [Detecting a brute-force attack](https://documentation.wazuh.com/current/proof-of-concept-guide/detecting-brute-force-attack.html) | Generate controlled failed authentication attempts and verify the alert. |
+| File modification | [FIM use cases](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/use-cases.html) | Modify a monitored file and verify the event. |
+| Vulnerability detection | [Vulnerability detection](https://documentation.wazuh.com/current/user-manual/capabilities/vulnerability-detection/index.html) | Check the inventory and reported vulnerabilities. |
+| IDS integration | [Network IDS integration](https://documentation.wazuh.com/current/proof-of-concept-guide/integrate-network-ids.html) | Send IDS events and verify their analysis in Wazuh. |
+| Suspicious command execution | [Monitoring execution of malicious commands](https://documentation.wazuh.com/current/proof-of-concept-guide/monitoring-malicious-commands.html) | Run non-destructive test commands and verify detection. |
+| Automated response | [Active Response use cases](https://documentation.wazuh.com/current/user-manual/capabilities/active-response/active-response.html) | Validate a response in an isolated environment before connecting it to the firewall. |
 
-## 8. Repositorios oficiales y comunidad
+## 8. Official Repositories and Community
 
-- [Wazuh en GitHub](https://github.com/wazuh/wazuh): código fuente del proyecto.
-- [Wazuh documentation en GitHub](https://github.com/wazuh/wazuh-documentation): documentación oficial.
-- [Wazuh packages](https://packages.wazuh.com/): repositorio de paquetes.
-- [Wazuh blog](https://wazuh.com/blog/): artículos técnicos y novedades.
-- [Wazuh community](https://groups.google.com/g/wazuh): consultas y experiencias de la comunidad.
+- [Wazuh on GitHub](https://github.com/wazuh/wazuh): project source code.
+- [Wazuh documentation on GitHub](https://github.com/wazuh/wazuh-documentation): official documentation.
+- [Wazuh packages](https://packages.wazuh.com/): package repository.
+- [Wazuh blog](https://wazuh.com/blog/): technical articles and news.
+- [Wazuh community](https://groups.google.com/g/wazuh): community questions and experiences.
 
-## 9. Cómo aplicar estas fuentes al TFG
+## 9. Applying These Sources to the TFG
 
-1. Consultar arquitectura y requisitos antes de modificar la VM del Manager.
-2. Mantener la versión de la documentación alineada con la versión instalada en el laboratorio.
-3. Documentar la instalación de agentes Windows y Linux, incluyendo el registro y la comprobación de estado.
-4. Activar y validar progresivamente recogida de logs, FIM, SCA, inventario y detección de vulnerabilidades.
-5. Crear reglas y decoders propios solo después de comprender y probar los existentes.
-6. Integrar Syslog/Suricata y, posteriormente, Shuffle, MISP y el dashboard mediante APIs.
-7. Probar Active Response primero en un entorno aislado y con reglas de autorización, evitando bloqueos automáticos que puedan interrumpir la administración del laboratorio.
-8. Registrar para cada cambio: fecha, versión, fuente consultada, configuración aplicada, evidencia, resultado e incidencias.
+1. Review the architecture and requirements before modifying the Manager VM.
+2. Keep the documentation version aligned with the version installed in the lab.
+3. Document the installation of Windows and Linux agents, including enrolment and status checks.
+4. Enable and progressively validate log collection, FIM, SCA, inventory, and vulnerability detection.
+5. Create custom rules and decoders only after understanding and testing the existing ones.
+6. Integrate Syslog/Suricata and then Shuffle, MISP, and the dashboard through APIs.
+7. Test Active Response first in an isolated environment with authorisation rules, avoiding automatic blocks that could interrupt lab administration.
+8. For each change, record the date, version, source consulted, configuration applied, evidence, result, and issues.
 
-## 10. Registro de consulta y versiones
+## 10. Consultation and Version Log
 
-Completar este registro cuando se utilice una fuente para una instalación, cambio o prueba concreta.
+Complete this log whenever a source is used for a specific installation, change, or test.
 
-| Fecha | Componente/tema | Versión instalada | Fuente consultada | Resultado / observaciones |
+| Date | Component/topic | Installed version | Source consulted | Result / notes |
 |---|---|---|---|---|
-| 24/11/2026 | Instalación Wazuh All-in-One en Ubuntu Server | Wazuh 4.14 | Documentación oficial de instalación All-in-One y Quickstart | Consulta realizada durante la instalación del servicio Wazuh. |
-| 24/11/2026 | Instalación y registro del agente en Windows Server AD | Wazuh 4.14 | Documentación oficial del agente Windows | Consulta realizada durante la instalación del agente del AD. |
+| 24/11/2026 | Wazuh All-in-One installation on Ubuntu Server | Wazuh 4.14 | Official All-in-One installation documentation and Quickstart | Consulted during the Wazuh service installation. |
+| 24/11/2026 | Agent installation and enrolment on Windows Server AD | Wazuh 4.14 | Official Windows agent documentation | Consulted during installation of the AD agent. |
 
 ---
-Las fuentes anteriores son referencias técnicas. Las configuraciones definitivas, comandos ejecutados, direcciones IP, puertos habilitados y resultados deben documentarse en los apartados de instalación y evidencias del propio repositorio.
+The sources above are technical references. Final configurations, executed commands, IP addresses, enabled ports, and results must be documented in the relevant installation and evidence sections of the repository.
