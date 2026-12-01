@@ -1,3 +1,3 @@
-# Adaptadores del dashboard
+# Dashboard Adapters
 
-Adaptadores para Wazuh, TheHive, MISP, Shuffle, OPNsense y Kubernetes. Documentar endpoints y permisos mínimos.
+Adapters for Wazuh, TheHive, MISP, Shuffle, OPNsense, and Kubernetes. Document endpoints and minimum required permissions.
