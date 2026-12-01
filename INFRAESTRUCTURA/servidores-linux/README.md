@@ -1,3 +1,3 @@
-# Servidores Linux
+# Linux Servers
 
-Inventario, instalación base, servicios SSH y configuración de logs/agentes. No guardar secretos.
+Inventory, base installation, SSH services, and log/agent configuration. Do not store secrets.
