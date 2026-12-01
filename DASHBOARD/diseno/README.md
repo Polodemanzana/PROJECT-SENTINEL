@@ -1,3 +1,3 @@
-# Diseño
+# Design
 
-Wireframes, estructura de pantallas, indicadores y decisiones de experiencia de usuario.
+Wireframes, screen structure, indicators, and user-experience decisions.
