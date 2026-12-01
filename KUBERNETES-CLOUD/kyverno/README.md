@@ -1,3 +1,3 @@
 # Kyverno
 
-Políticas de admisión, validación y mutación; pruebas de cumplimiento.
+Admission, validation, and mutation policies; compliance testing.
