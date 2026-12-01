@@ -1,11 +1,22 @@
-# 03 — Serveis del SOC
+# 03 — Servicios SOC, detección y respuesta
 
-Una carpeta per eina. Cada servei hauria d'incloure requisits, desplegament, configuració (sense secrets), ports, comprovacions i incidències.
+Esta sección documenta las herramientas del SOC y SOAR. Cada herramienta tendrá su propia carpeta con instalación, configuración, puertos, requisitos, pruebas, incidencias e integración.
 
-- `wazuh/`: SIEM/XDR (Manager, Indexer, Dashboard i agents).
-- `misp/`: intel·ligència d'amenaces i indicadors de compromís.
-- `thehive/`: gestió de casos i incidents.
-- `cortex/`: analitzadors i responders.
-- `shuffle/`: automatització SOAR.
+## SIEM / XDR
+- `wazuh/`: Manager, Indexer, Dashboard y agentes.
+
+## Detección y análisis de red
+- `suricata/`: IDS/IPS y reglas de detección.
+- `zeek/`: análisis de tráfico y protocolos.
 - `cowrie/`: honeypot SSH/Telnet.
-- `xarxa/`: eines de monitoratge i detecció, com Suricata i Zeek.
+
+## Gestión de incidentes e inteligencia
+- `thehive/`: casos e incidentes.
+- `cortex/`: analizadores y responders.
+- `misp/`: inteligencia de amenazas e indicadores de compromiso.
+
+## Automatización
+- `shuffle/`: workflows SOAR.
+- `python/`: scripts propios e integraciones mediante APIs.
+
+La integración de estas herramientas se documenta en [04-INTEGRACIO](../04-INTEGRACIO/). La seguridad Kubernetes se documenta separadamente en [07-KUBERNETES-CLOUD](../07-KUBERNETES-CLOUD/).
