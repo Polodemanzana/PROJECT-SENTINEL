@@ -1,3 +1,3 @@
 # K3s
 
-Instalación del clúster, nodos, configuración, namespaces, workloads, servicios y pruebas.
+Cluster installation, nodes, configuration, namespaces, workloads, services, and tests.
