@@ -1,7 +1,13 @@
-# 02 — Infraestructura
+# 02 — Infraestructura empresarial
 
-Documentació de la plataforma Proxmox i dels sistemes base.
+Construcción de la empresa ficticia y de la base virtualizada.
 
-- `proxmox/`: node, xarxes virtuals, storage i configuració general.
-- `maquines-virtuals/`: fitxes de les VM i recursos assignats.
-- `sistemes-base/`: instal·lació i configuració inicial d'Ubuntu, Windows i altres sistemes.
+- `proxmox/`: hipervisor, almacenamiento, bridges y redes virtuales.
+- `opnsense/`: firewall, routing, NAT y políticas entre segmentos.
+- `active-directory-dns/`: Windows Server, dominio, AD y DNS.
+- `clientes-windows/`: estaciones Windows 11.
+- `servidores-linux/`: servidores y servicios GNU/Linux.
+- `haproxy/`: balanceador de carga y proxy inverso.
+- `ansible/`: automatización de configuración de infraestructura.
+
+Los detalles de VLAN, subredes y DMZ se describen en `01-ARQUITECTURA/xarxa/`.
