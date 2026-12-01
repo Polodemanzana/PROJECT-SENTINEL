@@ -1,3 +1,3 @@
 # Argo CD
 
-Configuración GitOps, repositorios, aplicaciones, sincronización y rollback.
+GitOps configuration, repositories, applications, synchronisation, and rollback.
