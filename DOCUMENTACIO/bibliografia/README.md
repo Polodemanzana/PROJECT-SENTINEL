@@ -1,3 +1,3 @@
-# Bibliografia i webgrafia
+# Bibliography and Web References
 
-Registreu documentació oficial, manuals, repositoris i articles consultats. Anoteu títol, autor/organització, URL i data de consulta.
+Record official documentation, manuals, repositories, and articles consulted. Include the title, author or organisation, URL, and access date.
