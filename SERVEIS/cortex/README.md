@@ -1,3 +1,3 @@
-# Cortex — Análisis y respuesta
+# Cortex — Analysis and Response
 
-Configuración de analyzers/responders, observables, conectores y pruebas de enriquecimiento.
+Configuration of analyzers/responders, observables, connectors, and enrichment tests.
