@@ -1,3 +1,3 @@
-# Annexos — Plantilles
+# Appendices — Templates
 
-Plantilles reutilitzables per documentar instal·lacions, serveis, proves, incidències i inventari de màquines.
+Reusable templates for documenting installations, services, tests, incidents, and machine inventories.
