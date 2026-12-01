@@ -1,3 +1,3 @@
-# Memoria del TFG
+# TFG Project Report
 
-Apartats de la memòria: introducció, objectius, abast, metodologia, disseny, desplegament, integració, proves, resultats, conclusions i línies futures.
+Report sections: introduction, objectives, scope, methodology, design, deployment, integration, testing, results, conclusions, and future work.
