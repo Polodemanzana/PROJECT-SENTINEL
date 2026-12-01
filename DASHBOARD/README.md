@@ -5,5 +5,5 @@ A centralised interface for viewing alerts, incidents, blocked IP addresses, Waz
 Planned architecture:
 - `frontend/`: React.
 - `backend/`: Python + FastAPI.
-- `integraciones/`: API clients and adapters for the project tools.
-- `diseno/`: wireframes, views, and interface design decisions.
+- `integrations/`: API clients and adapters for the project tools.
+- `design/`: wireframes, views, and interface design decisions.
