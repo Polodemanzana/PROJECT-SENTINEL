@@ -1,3 +1,3 @@
-# Fluxos d'informació
+# Information Flows
 
-Diagrames del recorregut d'una alerta: font → detecció → SIEM → incident → enriquiment → automatització → contenció → dashboard.
+Diagrams showing the path of an alert: source → detection → SIEM → incident → enrichment → automation → containment → dashboard.
