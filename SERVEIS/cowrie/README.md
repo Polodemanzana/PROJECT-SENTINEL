@@ -1,3 +1,3 @@
 # Cowrie — Honeypot
 
-Despliegue aislado del honeypot SSH/Telnet, configuración, registros, pruebas y medidas para evitar exposición no deseada.
+Isolated deployment of the SSH/Telnet honeypot, configuration, logs, tests, and measures to prevent unintended exposure.
