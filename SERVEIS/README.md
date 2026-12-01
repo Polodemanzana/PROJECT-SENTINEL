@@ -1,22 +1,22 @@
-# Servicios SOC, detección y respuesta
+# SOC Services, Detection, and Response
 
-Esta sección documenta las herramientas del SOC y SOAR. Cada herramienta tendrá su propia carpeta con instalación, configuración, puertos, requisitos, pruebas, incidencias e integración.
+This section documents the SOC and SOAR tools. Each tool has its own folder for installation, configuration, ports, requirements, tests, issues, and integration.
 
 ## SIEM / XDR
-- `wazuh/`: Manager, Indexer, Dashboard y agentes.
+- `wazuh/`: Manager, Indexer, Dashboard, and agents.
 
-## Detección y análisis de red
-- `suricata/`: IDS/IPS y reglas de detección.
-- `zeek/`: análisis de tráfico y protocolos.
-- `cowrie/`: honeypot SSH/Telnet.
+## Network Detection and Analysis
+- `suricata/`: IDS/IPS and detection rules.
+- `zeek/`: traffic and protocol analysis.
+- `cowrie/`: SSH/Telnet honeypot.
 
-## Gestión de incidentes e inteligencia
-- `thehive/`: casos e incidentes.
-- `cortex/`: analizadores y responders.
-- `misp/`: inteligencia de amenazas e indicadores de compromiso.
+## Incident Management and Intelligence
+- `thehive/`: cases and incidents.
+- `cortex/`: analyzers and responders.
+- `misp/`: threat intelligence and indicators of compromise.
 
-## Automatización
-- `shuffle/`: workflows SOAR.
-- `python/`: scripts propios e integraciones mediante APIs.
+## Automation
+- `shuffle/`: SOAR workflows.
+- `python/`: custom scripts and API integrations.
 
-La integración de estas herramientas se documenta en [INTEGRACIO](../INTEGRACIO/). La seguridad Kubernetes se documenta separadamente en [KUBERNETES-CLOUD](../KUBERNETES-CLOUD/).
+The integration of these tools is documented in [INTEGRACIO](../INTEGRACIO/). Kubernetes security is documented separately in [KUBERNETES-CLOUD](../KUBERNETES-CLOUD/).
