@@ -4,8 +4,8 @@ Supplementary technical material referenced from the PROJECT SENTINEL report and
 
 ## Organisation
 - [scripts/](scripts/): installation, configuration, automation, testing, and integration scripts.
-- [configuracions/](configuracions/): configuration examples and templates without secrets.
-- [plantilles/](plantilles/): templates for documenting services, tests, and inventory.
+- [configurations/](configurations/): configuration examples and templates without secrets.
+- [templates/](templates/): templates for documenting services, tests, and inventory.
 
 ## Identification and references
 Assign a stable identifier to each appendix: **A-01**, **A-02**, **A-03**, and so on.
