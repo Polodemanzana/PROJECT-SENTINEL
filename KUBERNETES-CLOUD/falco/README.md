@@ -1,3 +1,3 @@
 # Falco
 
-Reglas runtime, eventos, detecciones y envío de alertas al SOC.
+Runtime rules, security events, detections, and forwarding alerts to the SOC.
