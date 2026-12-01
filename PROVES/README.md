@@ -1,30 +1,30 @@
-# 05 — Pruebas, escenarios y métricas
+# Tests, Scenarios, and Metrics
 
-Todas las pruebas se realizarán dentro del laboratorio aislado y autorizado.
+All tests must be carried out inside the isolated and authorised lab.
 
-## Escenarios previstos
-- Escaneo de puertos con Nmap.
-- Fuerza bruta controlada contra SSH y RDP.
-- Ejecución de comandos sospechosos en PowerShell.
-- Modificaciones no autorizadas de archivos.
-- Interacciones con Cowrie.
-- Despliegue de imágenes vulnerables en Kubernetes.
-- Ejecución de contenedores privilegiados.
-- Intentos de comunicación entre redes no autorizadas.
+## Planned scenarios
+- Port scanning with Nmap.
+- Controlled brute-force attempts against SSH and RDP.
+- Execution of suspicious PowerShell commands.
+- Unauthorised file modifications.
+- Interactions with Cowrie.
+- Deployment of vulnerable images in Kubernetes.
+- Execution of privileged containers.
+- Attempts to communicate between unauthorised networks.
 
-## Plantilla de cada prueba
-1. Identificador y objetivo.
-2. Entorno y máquinas implicadas.
-3. Procedimiento reproducible.
-4. Resultado esperado.
-5. Alertas y herramientas que detectaron la actividad.
-6. Investigación y respuesta ejecutada.
-7. Resultado obtenido y evidencias.
-8. Conclusión y posibles mejoras.
+## Test template
+1. Identifier and objective.
+2. Environment and machines involved.
+3. Reproducible procedure.
+4. Expected result.
+5. Alerts and tools that detected the activity.
+6. Investigation and response performed.
+7. Actual result and evidence.
+8. Conclusion and possible improvements.
 
-## Métricas
-- MTTD: tiempo medio de detección.
-- MTTR: tiempo medio de respuesta/contención.
-- Porcentaje de ataques detectados.
-- Número de falsos positivos.
-- Tiempo de recuperación de servicios.
+## Metrics
+- MTTD: Mean Time to Detect.
+- MTTR: Mean Time to Respond/Recover.
+- Percentage of attacks detected.
+- Number of false positives.
+- Service recovery time.
