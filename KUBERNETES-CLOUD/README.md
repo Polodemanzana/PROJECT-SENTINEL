@@ -1,10 +1,10 @@
-# 07 — Kubernetes y Cloud Security
+# Kubernetes and Cloud Security
 
-Entorno cloud-native basado en K3s. Documentad arquitectura, nodos, namespaces, despliegues, políticas, eventos y conexión con el SOC.
+K3s-based cloud-native environment. Document the architecture, nodes, namespaces, deployments, policies, events, and connection to the SOC.
 
-- `k3s/`: instalación y configuración del clúster ligero.
-- `argocd/`: GitOps y despliegues declarativos.
-- `falco/`: detección de comportamientos sospechosos en runtime.
-- `trivy/`: análisis de vulnerabilidades de imágenes y componentes.
-- `kyverno/`: políticas de seguridad y admisión.
-- `monitorizacion/`: Prometheus, Grafana y Loki.
+- `k3s/`: lightweight cluster installation and configuration.
+- `argocd/`: GitOps and declarative deployments.
+- `falco/`: runtime detection of suspicious behaviour.
+- `trivy/`: vulnerability scanning of images and components.
+- `kyverno/`: security and admission policies.
+- `monitorizacion/`: Prometheus, Grafana, and Loki.
