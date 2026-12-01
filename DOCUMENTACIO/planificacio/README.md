@@ -1,3 +1,3 @@
-# Planificació
+# Planning
 
-Cronograma del projecte, fites, dependències, reunions, seguiment i riscos. La planificació global prevista és d'aproximadament 12 mesos.
+Project timeline, milestones, dependencies, meetings, progress tracking, and risks. The overall planned duration is approximately 12 months.
