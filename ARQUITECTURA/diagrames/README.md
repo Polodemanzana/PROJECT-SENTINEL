@@ -1,3 +1,3 @@
-# Diagrames
+# Diagrams
 
-Topologia general, diagrama de xarxa, arquitectura SOC, fluxos de detecció/resposta i arquitectura Kubernetes.
+Overall topology, network diagram, SOC architecture, detection/response workflows, and Kubernetes architecture.
