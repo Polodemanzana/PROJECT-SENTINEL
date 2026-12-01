@@ -7,4 +7,4 @@ K3s-based cloud-native environment. Document the architecture, nodes, namespaces
 - `falco/`: runtime detection of suspicious behaviour.
 - `trivy/`: vulnerability scanning of images and components.
 - `kyverno/`: security and admission policies.
-- `monitorizacion/`: Prometheus, Grafana, and Loki.
+- `monitoring/`: Prometheus, Grafana, and Loki.
