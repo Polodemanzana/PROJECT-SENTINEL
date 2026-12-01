@@ -17,15 +17,15 @@ El proyecto está desarrollado por un equipo de cuatro integrantes. El objetivo 
 
 | Directorio | Contenido |
 |---|---|
-| [00-DOCUMENTACIO](00-DOCUMENTACIO/) | Memoria, planificación, equipo y bibliografía |
-| [01-ARQUITECTURA](01-ARQUITECTURA/) | Topología, diseño lógico, redes, VLAN e inventario |
-| [02-INFRAESTRUCTURA](02-INFRAESTRUCTURA/) | Proxmox, OPNsense, AD, DNS, servidores y HAProxy |
-| [03-SERVEIS](03-SERVEIS/) | Herramientas SOC, detección, incidentes y SOAR |
-| [04-INTEGRACIO](04-INTEGRACIO/) | Integraciones, APIs y flujos de respuesta |
-| [05-PROVES](05-PROVES/) | Escenarios de ataque, validación y métricas |
-| [06-EVIDENCIES](06-EVIDENCIES/) | Capturas, resultados y evidencias |
-| [07-KUBERNETES-CLOUD](07-KUBERNETES-CLOUD/) | K3s, GitOps y seguridad cloud-native |
-| [08-DASHBOARD](08-DASHBOARD/) | Dashboard propio React + FastAPI |
+| [DOCUMENTACIO](DOCUMENTACIO/) | Memoria, planificación, equipo y bibliografía |
+| [ARQUITECTURA](ARQUITECTURA/) | Topología, diseño lógico, redes, VLAN e inventario |
+| [INFRAESTRUCTURA](INFRAESTRUCTURA/) | Proxmox, OPNsense, AD, DNS, servidores y HAProxy |
+| [SERVEIS](SERVEIS/) | Herramientas SOC, detección, incidentes y SOAR |
+| [INTEGRACIO](INTEGRACIO/) | Integraciones, APIs y flujos de respuesta |
+| [PROVES](PROVES/) | Escenarios de ataque, validación y métricas |
+| [EVIDENCIES](EVIDENCIES/) | Capturas, resultados y evidencias |
+| [KUBERNETES-CLOUD](KUBERNETES-CLOUD/) | K3s, GitOps y seguridad cloud-native |
+| [DASHBOARD](DASHBOARD/) | Dashboard propio React + FastAPI |
 | [ANEXOS](ANEXOS/) | Scripts, configuraciones de ejemplo y plantillas |
 
 ## Reparto de trabajo
