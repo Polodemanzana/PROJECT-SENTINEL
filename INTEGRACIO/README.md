@@ -1,14 +1,14 @@
-# 04 — Integración
+# Integration
 
-Esta es una parte central del TFG: documentar cómo se comunican los componentes, qué datos intercambian y cómo se desencadenan las respuestas.
+This is a central part of the TFG: document how components communicate, what data they exchange, and how responses are triggered.
 
-## Integraciones previstas
-- Wazuh / Suricata → TheHive: envío o creación de incidentes a partir de alertas.
-- TheHive ↔ Cortex: análisis de observables y ejecución de responders.
-- MISP → TheHive/Cortex: consulta y enriquecimiento de indicadores de compromiso.
-- Shuffle + Python/APIs: orquestación de workflows.
-- Shuffle → OPNsense: posible bloqueo de IP cuando se cumplan las condiciones definidas.
-- Kubernetes/Falco → SOC: envío y análisis de eventos de seguridad cloud-native.
-- APIs de los servicios → dashboard propio: consulta de alertas, incidentes, agentes y estado.
+## Planned integrations
+- Wazuh / Suricata → TheHive: send alerts or create incidents based on detections.
+- TheHive ↔ Cortex: analyse observables and execute responders.
+- MISP → TheHive/Cortex: query and enrich indicators of compromise.
+- Shuffle + Python/APIs: orchestrate workflows.
+- Shuffle → OPNsense: potential IP blocking when defined conditions are met.
+- Kubernetes/Falco → SOC: forward and analyse cloud-native security events.
+- Service APIs → custom dashboard: retrieve alerts, incidents, agents, and status.
 
-Cada integración debe incluir diagrama, prerequisitos, autenticación sin exponer secretos, configuración, prueba satisfactoria y limitaciones.
+Each integration must include a diagram, prerequisites, authentication without exposing secrets, configuration, a successful test, and known limitations.
