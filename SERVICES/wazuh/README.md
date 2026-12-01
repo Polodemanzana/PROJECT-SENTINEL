@@ -41,7 +41,7 @@ Wazuh is one part of the SOC architecture: it focuses on endpoint security monit
 
 ## Documentation in this folder
 
-- [FUENTES.md](FUENTES.md): official documentation and reference links for Wazuh architecture, installation, agents, capabilities, rules, APIs, integrations, and practical tests.
+- [SOURCES.md](SOURCES.md): official documentation and reference links for Wazuh architecture, installation, agents, capabilities, rules, APIs, integrations, and practical tests.
 - Keep the documentation references aligned with the Wazuh version installed in the lab.
 - Record the actual commands, configuration, evidence, and issues in the relevant installation and implementation documents.
 
