@@ -1,3 +1,3 @@
-# Clientes Windows 11
+# Windows 11 Clients
 
-Despliegue de estaciones, unión al dominio, configuración base y agentes de monitorización.
+Workstation deployment, domain joining, baseline configuration, and monitoring agents.
