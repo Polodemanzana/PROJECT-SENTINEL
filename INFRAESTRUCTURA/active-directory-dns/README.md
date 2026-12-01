@@ -1,3 +1,3 @@
-# Active Directory y DNS
+# Active Directory and DNS
 
-Windows Server, dominio, AD DS, DNS, usuarios/grupos, políticas y auditoría de eventos.
+Windows Server, domain, AD DS, DNS, users and groups, policies, and event auditing.
