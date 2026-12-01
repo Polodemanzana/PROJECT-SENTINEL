@@ -1,10 +1,10 @@
-# 00 — Documentació
+# Documentation
 
-Documentació general i memòria del TFG.
+General project documentation and final report.
 
-- `memoria/`: memòria final i apartats redactats.
-- `planificacio/`: calendari, fites i seguiment.
-- `equip/`: repartiment de responsabilitats de les quatre persones.
-- `bibliografia/`: fonts, manuals i webgrafia.
+- `memoria/`: final report and written sections.
+- `planificacio/`: schedule, milestones, and progress tracking.
+- `equip/`: responsibilities assigned to the four team members.
+- `bibliografia/`: sources, manuals, and web references.
 
-Manteniu aquí els documents explicatius; els scripts i fitxers executables van a `ANEXOS/`.
+Keep explanatory documents here; scripts and executable files belong in `ANEXOS/`.
