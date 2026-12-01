@@ -1,8 +1,8 @@
-# Equip i responsabilitats
+# Team and Responsibilities
 
-- Integrant 1: infraestructura i xarxes.
-- Integrant 2: SOC i detecció.
-- Integrant 3: gestió d'incidents i SOAR.
-- Integrant 4: Kubernetes, Cloud Security i dashboard.
+- Member 1: infrastructure and networking.
+- Member 2: SOC and detection.
+- Member 3: incident management and SOAR.
+- Member 4: Kubernetes, Cloud Security, and dashboard.
 
-La integració, les proves i la documentació són compartides pels quatre integrants.
+Integration, testing, and documentation are shared responsibilities across all four members.
