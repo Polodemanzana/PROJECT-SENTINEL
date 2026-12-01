@@ -108,7 +108,8 @@ Completar este registro cuando se utilice una fuente para una instalación, camb
 
 | Fecha | Componente/tema | Versión instalada | Fuente consultada | Resultado / observaciones |
 |---|---|---|---|---|
-| 24/11/2026 | Instalación Wazuh All-in-One en Ubuntu Server | Wazuh 4.14 | Documentación oficial de instalación All-in-One y Quickstart | Consulta realizada durante el montaje del servidor central. |\n| 24/11/2026 | Instalación y registro del agente en Windows Server AD | Wazuh 4.14 | Documentación oficial del agente Windows y de enrolamiento | Consulta realizada durante la instalación del agente del controlador de dominio. |
+| 24/11/2026 | Instalación Wazuh All-in-One en Ubuntu Server | Wazuh 4.14 | Documentación oficial de instalación All-in-One y Quickstart | Consulta realizada durante el montaje del servidor central. |
+| 24/11/2026 | Instalación y registro del agente en Windows Server AD | Wazuh 4.14 | Documentación oficial del agente Windows y de enrolamiento | Consulta realizada durante la instalación del agente del controlador de dominio. |
 
 ---
 Las fuentes anteriores son referencias técnicas. Las configuraciones definitivas, comandos ejecutados, direcciones IP, puertos habilitados y resultados deben documentarse en los apartados de instalación y evidencias del propio repositorio.
