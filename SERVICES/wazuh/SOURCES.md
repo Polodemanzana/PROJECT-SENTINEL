@@ -8,10 +8,10 @@ Reference document for designing, deploying, administering, integrating, and val
 
 | Topic | Source | Use in the project |
 |---|---|---|
-| Official documentation portal | [Wazuh Documentation](https://documentation.wazuh.com/current/) | Índice general y referencia técnica. |
-| Introduction | [Getting started](https://documentation.wazuh.com/current/getting-started/index.html) | Conceptos, capacidades y primeros pasos. |
-| Architecture | [Wazuh architecture](https://documentation.wazuh.com/current/getting-started/architecture.html) | Flujo Agent → Server → Indexer → Dashboard y puertos de comunicación. |
-| Components | [Wazuh components](https://documentation.wazuh.com/current/getting-started/components/index.html) | Funciones del agente, servidor, indexador y dashboard. |
+| Official documentation portal | [Wazuh Documentation](https://documentation.wazuh.com/current/) | General index and technical reference. |
+| Introduction | [Getting started](https://documentation.wazuh.com/current/getting-started/index.html) | Concepts, capabilities, and getting started. |
+| Architecture | [Wazuh architecture](https://documentation.wazuh.com/current/getting-started/architecture.html) | Agent → Server → Indexer → Dashboard workflow and communication ports. |
+| Components | [Wazuh components](https://documentation.wazuh.com/current/getting-started/components/index.html) | Roles of the agent, server, indexer, and dashboard. |
 | Wazuh Server | [Wazuh server component](https://documentation.wazuh.com/current/getting-started/components/wazuh-server.html) | Event analysis, rules, and alerts. |
 | Wazuh Indexer | [Wazuh indexer component](https://documentation.wazuh.com/current/getting-started/components/wazuh-indexer.html) | Alert indexing and storage. |
 | Wazuh Dashboard | [Wazuh dashboard component](https://documentation.wazuh.com/current/getting-started/components/wazuh-dashboard.html) | Visualisation, agent management, and administration. |
@@ -31,11 +31,11 @@ Reference document for designing, deploying, administering, integrating, and val
 
 | Topic | Source | Use in the project |
 |---|---|---|
-| Instalación de agentes | [Wazuh agent installation](https://documentation.wazuh.com/current/installation-guide/wazuh-agent/index.html) | Install the agent on Windows Server, Windows 11, and Linux servers. |
-| Administración de agentes | [Wazuh agent — user manual](https://documentation.wazuh.com/current/user-manual/agent/index.html) | Agent deployment, enrolment, connectivity, status, and management. |
-| Registro/enrolamiento | [Agent enrollment](https://documentation.wazuh.com/current/user-manual/agent/agent-enrollment/index.html) | Enrol endpoints with the Manager and troubleshoot enrolment issues. |
-| Configuración centralizada | [Centralized configuration (agent.conf)](https://documentation.wazuh.com/current/user-manual/reference/centralized-configuration.html) | Apply common configurations to agent groups from the server. |
-| Configuración local | [Local configuration (ossec.conf)](https://documentation.wazuh.com/current/user-manual/reference/ossec-conf/index.html) | Configure modules and log sources on each endpoint. |
+| Agent installation | [Wazuh agent installation](https://documentation.wazuh.com/current/installation-guide/wazuh-agent/index.html) | Install the agent on Windows Server, Windows 11, and Linux servers. |
+| Agent management | [Wazuh agent — user manual](https://documentation.wazuh.com/current/user-manual/agent/index.html) | Agent deployment, enrolment, connectivity, status, and management. |
+| Registration/enrolment | [Agent enrollment](https://documentation.wazuh.com/current/user-manual/agent/agent-enrollment/index.html) | Enrol endpoints with the Manager and troubleshoot enrolment issues. |
+| Centralised configuration | [Centralized configuration (agent.conf)](https://documentation.wazuh.com/current/user-manual/reference/centralized-configuration.html) | Apply common configurations to agent groups from the server. |
+| Local configuration | [Local configuration (ossec.conf)](https://documentation.wazuh.com/current/user-manual/reference/ossec-conf/index.html) | Configure modules and log sources on each endpoint. |
 
 ## 4. Detection and Monitoring Capabilities
 
@@ -49,14 +49,14 @@ Reference document for designing, deploying, administering, integrating, and val
 | Vulnerability detection | [Vulnerability detection](https://documentation.wazuh.com/current/user-manual/capabilities/vulnerability-detection/index.html) | Identify vulnerable software on inventoried endpoints. |
 | System inventory | [System inventory](https://documentation.wazuh.com/current/user-manual/capabilities/system-inventory/index.html) | Collect operating-system, package, process, and other endpoint data. |
 | Container monitoring | [Container security](https://documentation.wazuh.com/current/user-manual/capabilities/container-security/index.html) | Explore Docker monitoring as part of the container-security workstream. |
-| Respuesta activa | [Active Response](https://documentation.wazuh.com/current/user-manual/capabilities/active-response/index.html) | Execute automated actions for selected alerts, with safety controls. |
+| Active Response | [Active Response](https://documentation.wazuh.com/current/user-manual/capabilities/active-response/index.html) | Execute automated actions for selected alerts, with safety controls. |
 
 ## 5. Rules, Decoders, and Event Analysis
 
 | Topic | Source | Use in the project |
 |---|---|---|
 | Analysis engine | [Data analysis](https://documentation.wazuh.com/current/user-manual/ruleset/index.html) | Understand the collection, decoding, rule evaluation, and alert-generation workflow. |
-| Reglas | [Rules](https://documentation.wazuh.com/current/user-manual/ruleset/rules/index.html) | Review existing rules and create custom rules for the attack scenarios. |
+| Rules | [Rules](https://documentation.wazuh.com/current/user-manual/ruleset/rules/index.html) | Review existing rules and create custom rules for the attack scenarios. |
 | Decoders | [Decoders](https://documentation.wazuh.com/current/user-manual/ruleset/decoders/index.html) | Interpret logs from services and external tools. |
 | Rule testing | [Wazuh-logtest](https://documentation.wazuh.com/current/user-manual/ruleset/testing.html) | Validate decoders and rules before adding them to the environment. |
 | MITRE ATT&CK | [MITRE ATT&CK mapping](https://documentation.wazuh.com/current/user-manual/ruleset/mitre.html) | Map alerts and detected techniques to MITRE ATT&CK. |
@@ -65,12 +65,12 @@ Reference document for designing, deploying, administering, integrating, and val
 
 | Topic | Source | Use in the project |
 |---|---|---|
-| API REST | [Wazuh server API](https://documentation.wazuh.com/current/user-manual/api/index.html) | Query alerts, agents, status, and inventory, and manage actions from the custom dashboard. |
-| Referencia de endpoints | [API reference](https://documentation.wazuh.com/current/user-manual/api/reference.html) | Review available parameters and operations. |
-| Integración con APIs externas | [External API integration](https://documentation.wazuh.com/current/user-manual/manager/integration-with-external-apis.html) | Send alerts from Wazuh to Shuffle or other compatible systems. |
-| Integración Shuffle | [Wazuh — Shuffle integration](https://documentation.wazuh.com/current/user-manual/manager/integration-with-external-apis.html#shuffle) | Send alerts to SOAR workflows through a webhook. |
-| Integración MISP | [Threat hunting](https://documentation.wazuh.com/current/getting-started/use-cases/threat-hunting.html) | Reference for enriching alerts with indicators of compromise. |
-| Integración IDS de red | [Network IDS integration](https://documentation.wazuh.com/current/proof-of-concept-guide/integrate-network-ids.html) | Incorporate events from IDS tools into Wazuh analysis. |
+| REST API | [Wazuh server API](https://documentation.wazuh.com/current/user-manual/api/index.html) | Query alerts, agents, status, and inventory, and manage actions from the custom dashboard. |
+| Endpoint reference | [API reference](https://documentation.wazuh.com/current/user-manual/api/reference.html) | Review available parameters and operations. |
+| External API integration | [External API integration](https://documentation.wazuh.com/current/user-manual/manager/integration-with-external-apis.html) | Send alerts from Wazuh to Shuffle or other compatible systems. |
+| Shuffle integration | [Wazuh — Shuffle integration](https://documentation.wazuh.com/current/user-manual/manager/integration-with-external-apis.html#shuffle) | Send alerts to SOAR workflows through a webhook. |
+| MISP integration | [Threat hunting](https://documentation.wazuh.com/current/getting-started/use-cases/threat-hunting.html) | Reference for enriching alerts with indicators of compromise. |
+| Network IDS integration | [Network IDS integration](https://documentation.wazuh.com/current/proof-of-concept-guide/integrate-network-ids.html) | Incorporate events from IDS tools into Wazuh analysis. |
 
 ## 7. Practical Use Cases for Lab Validation
 
