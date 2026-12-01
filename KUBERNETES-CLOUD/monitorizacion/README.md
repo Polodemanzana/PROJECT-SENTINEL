@@ -1,3 +1,3 @@
-# Monitorización cloud-native
+# Cloud-Native Monitoring
 
-Prometheus para métricas, Grafana para visualización y Loki para centralización de logs.
+Prometheus for metrics, Grafana for visualisation, and Loki for log aggregation.
