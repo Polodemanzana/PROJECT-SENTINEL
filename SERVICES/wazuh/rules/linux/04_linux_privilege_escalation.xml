@@ -1,0 +1,59 @@
+<!-- PROJECT SENTINEL | Linux privilege escalation and sudo
+     Original source file: linux/linux_privilege_escalation.xml
+     Load order: 04 of 16
+     Wazuh target: 4.14.x
+-->
+<group name="custom_sentinel,">
+
+<rule id="100301" level="8">
+    <if_sid>5402</if_sid>
+    <match type="pcre2">COMMAND=(?:\S*/)?(?:ba|z|da|k)?sh(?:\s|$)</match>
+    <description>Sudo: root shell or shell interpreter launched with sudo</description>
+    <mitre>
+      <id>T1548.003</id>
+      <id>T1059.004</id>
+    </mitre>
+    <group>linux,linux_privilege_escalation,privilege_escalation,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100302" level="9">
+    <if_sid>5402</if_sid>
+    <match type="pcre2">(?:PWD|COMMAND)=/(?:tmp|var/tmp|dev/shm)/</match>
+    <description>Sudo: privileged command executed from a temporary directory</description>
+    <mitre>
+      <id>T1548.003</id>
+    </mitre>
+    <group>linux,linux_privilege_escalation,privilege_escalation,custom_sentinel,</group>
+  </rule>
+
+  <!-- GTFOBins-style rule. Administrators can trigger it during normal work; tune the command list if needed. -->
+  <rule id="100303" level="6">
+    <if_sid>5402</if_sid>
+    <match type="pcre2">COMMAND=(?:\S*/)?(?:python[0-9.]*|perl|ruby|g?awk|find|tar|zip|less|more|vi|vim|nano)(?:\s|$)</match>
+    <description>Sudo: interpreter or pager capable of shell escape executed as root (review)</description>
+    <mitre>
+      <id>T1548.003</id>
+    </mitre>
+    <group>linux,linux_privilege_escalation,privilege_escalation,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100304" level="10" frequency="3" timeframe="300">
+    <if_matched_sid>5405</if_matched_sid>
+    <description>Sudo: repeated unauthorized sudo attempts (3 in 300 seconds)</description>
+    <mitre>
+      <id>T1548.003</id>
+    </mitre>
+    <group>linux,linux_privilege_escalation,privilege_escalation,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100305" level="12" timeframe="300">
+    <if_sid>100301</if_sid>
+    <if_matched_sid>101413</if_matched_sid>
+    <description>Sudo: root shell executed after repeated failed sudo attempts</description>
+    <mitre>
+      <id>T1548.003</id>
+    </mitre>
+    <group>linux,linux_privilege_escalation,privilege_escalation,custom_sentinel,</group>
+  </rule>
+
+</group>
