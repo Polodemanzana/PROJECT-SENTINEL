@@ -1,0 +1,63 @@
+<!-- PROJECT SENTINEL | Windows privilege escalation and services
+     Original source file: windows/windows_privilege_escalation.xml
+     Load order: 11 of 16
+     Wazuh target: 4.14.x
+-->
+<group name="custom_sentinel,">
+
+<rule id="100901" level="12">
+    <if_sid>61138</if_sid>
+    <field name="win.eventdata.imagePath" type="pcre2">(?i)(?:\\windows\\temp\\|\\users\\|\\programdata\\|\\appdata\\|\\temp\\|cmd\.exe|powershell(?:\.exe)?|wscript|cscript|mshta|rundll32|regsvr32)</field>
+    <description>Windows: new service installed from a suspicious path or command (event 7045)</description>
+    <mitre>
+      <id>T1543.003</id>
+    </mitre>
+    <group>windows,windows_privilege_escalation,persistence,privilege_escalation,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100903" level="12">
+    <if_sid>60103</if_sid>
+    <field name="win.system.providerName" type="pcre2">^Microsoft-Windows-Security-Auditing$</field>
+    <field name="win.system.eventID" type="pcre2">^4697$</field>
+    <field name="win.eventdata.serviceFileName" type="pcre2">(?i)(?:\\windows\\temp\\|\\users\\|\\programdata\\|\\appdata\\|\\temp\\|cmd\.exe|powershell(?:\.exe)?|wscript|cscript|mshta|rundll32|regsvr32)</field>
+    <description>Windows: service installed with a suspicious file path (event 4697)</description>
+    <mitre>
+      <id>T1543.003</id>
+    </mitre>
+    <group>windows,windows_privilege_escalation,persistence,privilege_escalation,custom_sentinel,</group>
+  </rule>
+
+  <!-- Generic rule. Rule 100903 is evaluated first for suspicious paths. -->
+  <rule id="100905" level="6">
+    <if_sid>60103</if_sid>
+    <field name="win.system.providerName" type="pcre2">^Microsoft-Windows-Security-Auditing$</field>
+    <field name="win.system.eventID" type="pcre2">^4697$</field>
+    <description>Windows: service installed (event 4697)</description>
+    <mitre>
+      <id>T1543.003</id>
+    </mitre>
+    <group>windows,windows_privilege_escalation,persistence,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100907" level="10">
+    <if_sid>60228</if_sid>
+    <field name="win.eventdata.taskContent" type="pcre2">(?i)(?:powershell|pwsh|cmd\.exe|wscript|cscript|mshta|rundll32|regsvr32|\\temp\\|\\appdata\\|\\users\\public\\)</field>
+    <description>Windows: scheduled task created with suspicious content (event 4698)</description>
+    <mitre>
+      <id>T1053.005</id>
+    </mitre>
+    <group>windows,windows_privilege_escalation,persistence,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100909" level="6">
+    <if_sid>60103</if_sid>
+    <field name="win.system.providerName" type="pcre2">^Microsoft-Windows-Security-Auditing$</field>
+    <field name="win.system.eventID" type="pcre2">^4702$</field>
+    <description>Windows: scheduled task updated (event 4702)</description>
+    <mitre>
+      <id>T1053.005</id>
+    </mitre>
+    <group>windows,windows_privilege_escalation,persistence,custom_sentinel,</group>
+  </rule>
+
+</group>
