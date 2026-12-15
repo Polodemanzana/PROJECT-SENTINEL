@@ -1,0 +1,108 @@
+<!-- PROJECT SENTINEL | Linux persistence
+     Original source file: linux/linux_persistence.xml
+     Load order: 05 of 16
+     Wazuh target: 4.14.x
+-->
+<group name="custom_sentinel,">
+
+<rule id="100401" level="10">
+    <if_sid>550, 554</if_sid>
+    <field name="file" type="pcre2">^/root/\.ssh/authorized_keys$</field>
+    <description>FIM: root SSH authorized_keys added or modified</description>
+    <mitre>
+      <id>T1098.004</id>
+    </mitre>
+    <group>linux,linux_persistence,syscheck,persistence,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100403" level="8">
+    <if_sid>550, 554</if_sid>
+    <field name="file" type="pcre2">^/home/[^/]+/\.ssh/authorized_keys$</field>
+    <description>FIM: user SSH authorized_keys added or modified</description>
+    <mitre>
+      <id>T1098.004</id>
+    </mitre>
+    <group>linux,linux_persistence,syscheck,persistence,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100405" level="8">
+    <if_sid>550, 554</if_sid>
+    <field name="file" type="pcre2">^(?:/etc/crontab|/etc/cron\.d/[^/]+|/var/spool/cron/crontabs/[^/]+)$</field>
+    <description>FIM: cron configuration added or modified</description>
+    <mitre>
+      <id>T1053.003</id>
+    </mitre>
+    <group>linux,linux_persistence,syscheck,persistence,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100407" level="8">
+    <if_sid>550, 554</if_sid>
+    <field name="file" type="pcre2">^/etc/systemd/system/.+\.(?:service|timer|socket|path)$</field>
+    <description>FIM: systemd system unit added or modified</description>
+    <mitre>
+      <id>T1543.002</id>
+    </mitre>
+    <group>linux,linux_persistence,syscheck,persistence,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100409" level="7">
+    <if_sid>550, 554</if_sid>
+    <field name="file" type="pcre2">^(?:/etc/profile|/etc/bash\.bashrc|/etc/profile\.d/[^/]+|/root/\.(?:bashrc|bash_profile|profile)|/home/[^/]+/\.(?:bashrc|bash_profile|profile))$</field>
+    <description>FIM: shell initialization file added or modified</description>
+    <mitre>
+      <id>T1546.004</id>
+    </mitre>
+    <group>linux,linux_persistence,syscheck,persistence,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100411" level="8">
+    <if_sid>550, 554</if_sid>
+    <field name="file" type="pcre2">^/etc/rc\.local$</field>
+    <description>FIM: /etc/rc.local added or modified</description>
+    <mitre>
+      <id>T1037.004</id>
+    </mitre>
+    <group>linux,linux_persistence,syscheck,persistence,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100413" level="10">
+    <if_sid>550, 554</if_sid>
+    <field name="file" type="pcre2">^/etc/ld\.so\.preload$</field>
+    <description>FIM: /etc/ld.so.preload added or modified (dynamic linker hijacking)</description>
+    <mitre>
+      <id>T1574.006</id>
+    </mitre>
+    <group>linux,linux_persistence,syscheck,persistence,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100415" level="8">
+    <if_sid>550, 554</if_sid>
+    <field name="file" type="pcre2">^/etc/pam\.d/[^/]+$</field>
+    <description>FIM: PAM configuration file added or modified</description>
+    <mitre>
+      <id>T1556.003</id>
+    </mitre>
+    <group>linux,linux_persistence,syscheck,persistence,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100417" level="6">
+    <if_sid>550, 554</if_sid>
+    <field name="file" type="pcre2">^/home/[^/]+/\.config/systemd/user/.+\.(?:service|timer)$</field>
+    <description>FIM: per-user systemd unit added or modified</description>
+    <mitre>
+      <id>T1543.002</id>
+    </mitre>
+    <group>linux,linux_persistence,syscheck,persistence,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100419" level="6">
+    <if_sid>553</if_sid>
+    <field name="file" type="pcre2">^(?:/root/\.ssh/authorized_keys|/home/[^/]+/\.ssh/authorized_keys|/etc/crontab|/etc/cron\.d/[^/]+|/etc/systemd/system/.+\.(?:service|timer)|/etc/ld\.so\.preload)$</field>
+    <description>FIM: persistence file deleted (authorized_keys, cron, systemd unit, ld.so.preload)</description>
+    <mitre>
+      <id>T1070.004</id>
+    </mitre>
+    <group>linux,linux_persistence,syscheck,persistence,custom_sentinel,</group>
+  </rule>
+
+</group>
