@@ -57,20 +57,30 @@ Reference document for designing, deploying, administering, integrating, and val
 |---|---|---|
 | Analysis engine | [Data analysis](https://documentation.wazuh.com/current/user-manual/ruleset/index.html) | Understand the collection, decoding, rule evaluation, and alert-generation workflow. |
 | Rules | [Rules](https://documentation.wazuh.com/current/user-manual/ruleset/rules/index.html) | Review existing rules and create custom rules for the attack scenarios. |
+| Custom rules | [Custom rules](https://documentation.wazuh.com/current/user-manual/ruleset/rules/custom.html) | Create and store custom detection rules without modifying the vendor ruleset. |
+| XML rule syntax | [Rules syntax](https://documentation.wazuh.com/current/user-manual/ruleset/ruleset-xml-syntax/rules.html) | Reference for rule IDs, levels, parent conditions, fields, groups, descriptions, and matching expressions. |
 | Decoders | [Decoders](https://documentation.wazuh.com/current/user-manual/ruleset/decoders/index.html) | Interpret logs from services and external tools. |
-| Rule testing | [Wazuh-logtest](https://documentation.wazuh.com/current/user-manual/ruleset/testing.html) | Validate decoders and rules before adding them to the environment. |
+| Custom decoders | [Custom decoders](https://documentation.wazuh.com/current/user-manual/ruleset/decoders/custom.html) | Create or adapt decoders when the default decoders do not extract the required fields. |
+| Rule testing | [Testing decoders and rules](https://documentation.wazuh.com/current/user-manual/ruleset/testing.html) | Validate decoders and rules against sample events before deploying them. |
+| Logtest command | [wazuh-logtest reference](https://documentation.wazuh.com/current/user-manual/reference/tools/wazuh-logtest.html) | Command-line options for checking rule matches and debugging. |
 | MITRE ATT&CK | [MITRE ATT&CK mapping](https://documentation.wazuh.com/current/user-manual/ruleset/mitre.html) | Map alerts and detected techniques to MITRE ATT&CK. |
 
-## 6. API and Integration with the SOC
+**Custom ruleset note:** the PROJECT SENTINEL Linux, Windows, and correlation rules are maintained as project files. For the installed Wazuh 4.14.10 legacy ruleset, deployment and testing must follow the matching 4.x documentation and the instructions in the project rules README. Do not edit vendor files under `/var/ossec/ruleset/rules/`; use `/var/ossec/etc/rules/` for custom rules. The documentation under `/current/` can evolve, so check version-specific compatibility before applying instructions.
+
+## 6. API, External Integrations, and Email Notifications
 
 | Topic | Source | Use in the project |
 |---|---|---|
 | REST API | [Wazuh server API](https://documentation.wazuh.com/current/user-manual/api/index.html) | Query alerts, agents, status, and inventory, and manage actions from the custom dashboard. |
 | Endpoint reference | [API reference](https://documentation.wazuh.com/current/user-manual/api/reference.html) | Review available parameters and operations. |
-| External API integration | [External API integration](https://documentation.wazuh.com/current/user-manual/manager/integration-with-external-apis.html) | Send alerts from Wazuh to Shuffle or other compatible systems. |
+| External API integration | [External API integration](https://documentation.wazuh.com/current/user-manual/manager/integration-with-external-apis.html) | Configure Wazuh Integrator to forward selected alerts to external services. |
+| Integration configuration | [integration — ossec.conf reference](https://documentation.wazuh.com/current/user-manual/reference/ossec-conf/integration.html) | Reference for the `<integration>` block, filters, JSON alert format, and custom integration naming. |
+| Custom integration scripts | [External API integration — custom integration](https://documentation.wazuh.com/current/user-manual/manager/integration-with-external-apis.html) | Follow the Wazuh requirements for script location, executable permissions, ownership, interpreter line, arguments, and JSON alert parsing. |
 | Shuffle integration | [Wazuh — Shuffle integration](https://documentation.wazuh.com/current/user-manual/manager/integration-with-external-apis.html#shuffle) | Send alerts to SOAR workflows through a webhook. |
 | MISP integration | [Threat hunting](https://documentation.wazuh.com/current/getting-started/use-cases/threat-hunting.html) | Reference for enriching alerts with indicators of compromise. |
 | Network IDS integration | [Network IDS integration](https://documentation.wazuh.com/current/proof-of-concept-guide/integrate-network-ids.html) | Incorporate events from IDS tools into Wazuh analysis. |
+
+**PROJECT SENTINEL email integration:** the custom script `custom-gmail-html` is configured as a Wazuh custom integration and receives an alert JSON file from the Integrator. It filters for level 15 or higher and sends a multipart plain-text/HTML email through Gmail SMTP. The Gmail SMTP transport and Python implementation references are recorded in `SERVICES/python/SOURCES.md`. The real SMTP credentials are stored outside the repository in `/var/ossec/etc/email-notifier.env` and must never be committed.
 
 ## 7. Practical Use Cases for Lab Validation
 
@@ -82,6 +92,8 @@ Reference document for designing, deploying, administering, integrating, and val
 | IDS integration | [Network IDS integration](https://documentation.wazuh.com/current/proof-of-concept-guide/integrate-network-ids.html) | Send IDS events and verify their analysis in Wazuh. |
 | Suspicious command execution | [Monitoring execution of malicious commands](https://documentation.wazuh.com/current/proof-of-concept-guide/monitoring-malicious-commands.html) | Run non-destructive test commands and verify detection. |
 | Automated response | [Active Response use cases](https://documentation.wazuh.com/current/user-manual/capabilities/active-response/active-response.html) | Validate a response in an isolated environment before connecting it to the firewall. |
+| Custom rule validation | [Testing decoders and rules](https://documentation.wazuh.com/current/user-manual/ruleset/testing.html) | Submit representative Linux and Windows log samples to `wazuh-logtest` and confirm the expected rule ID and level. |
+| Custom email notification | [Custom integration documentation](https://documentation.wazuh.com/current/user-manual/manager/integration-with-external-apis.html) | Verify the script manually with a sample alert, then generate a qualifying Wazuh alert and confirm Integrator execution and email delivery. |
 
 ## 8. Official Repositories and Community
 
@@ -101,6 +113,7 @@ Reference document for designing, deploying, administering, integrating, and val
 6. Integrate Syslog/Suricata and then Shuffle, MISP, and the dashboard through APIs.
 7. Test Active Response first in an isolated environment with authorisation rules, avoiding automatic blocks that could interrupt lab administration.
 8. For each change, record the date, version, source consulted, configuration applied, evidence, result, and issues.
+9. Keep custom rule files, test cases, integration scripts, and evidence under version control; never include live credentials or secrets.
 
 ## 10. Consultation and Version Log
 
@@ -110,6 +123,8 @@ Complete this log whenever a source is used for a specific installation, change,
 |---|---|---|---|---|
 | 24/11/2026 | Wazuh All-in-One installation on Ubuntu Server | Wazuh 4.14 | Official All-in-One installation documentation and Quickstart | Consulted during the Wazuh service installation. |
 | 24/11/2026 | Agent installation and enrolment on Windows Server AD | Wazuh 4.14 | Official Windows agent documentation | Consulted during installation of the AD agent. |
+| 15/12/2026 | Linux, Windows, and correlation custom rules | Wazuh 4.14.10 | Custom rules, XML rule syntax, custom decoders, and rule-testing documentation | Reviewed the official rule structure, custom rule storage, ID range guidance, decoder dependencies, and `wazuh-logtest` workflow. The generated project rules still require validation on the live lab Manager. |
+| 15/12/2026 | Gmail email notification through Wazuh Integrator | Wazuh 4.14.10; Python 3.12 | Wazuh external API/custom integration and `ossec.conf` integration references; Python SMTP references are recorded in `SERVICES/python/SOURCES.md` | Implemented the `custom-gmail-html` integration and reported successful manual email delivery. Automatic execution from a qualifying live Wazuh alert should be evidenced separately. |
 
 ---
 The sources above are technical references. Final configurations, executed commands, IP addresses, enabled ports, and results must be documented in the relevant installation and evidence sections of the repository.
