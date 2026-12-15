@@ -69,4 +69,4 @@ Installation and validation screenshots are available in
 
 ## Custom detection rules
 
-PROJECT SENTINEL maintains its custom Linux, Windows, and correlation detections in the [Wazuh custom rules directory](rules/README.md). The current repository version is a consolidated XML file containing 118 custom rules. Install that consolidated file on its own; do not combine it with the original per-category XML files. See the rules README for installation, validation status, and testing requirements.
+PROJECT SENTINEL custom detections are organised into separate XML files by platform and detection category. Linux, Windows, and cross-event correlation rules are maintained independently under [rules/](rules/README.md). The numeric prefixes preserve the original source order. The rules README contains the file index, rule counts, deployment guidance, and validation status.
