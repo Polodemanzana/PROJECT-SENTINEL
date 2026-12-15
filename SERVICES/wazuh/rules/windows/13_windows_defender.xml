@@ -1,0 +1,71 @@
+<!-- PROJECT SENTINEL | Windows Defender and security controls
+     Original source file: windows/windows_defender.xml
+     Load order: 13 of 16
+     Wazuh target: 4.14.x
+-->
+<group name="custom_sentinel,">
+
+<!-- Service display name depends on the agent installation. Check the name on the lab Windows host. -->
+  <rule id="101201" level="10">
+    <if_sid>61100</if_sid>
+    <field name="win.system.providerName" type="pcre2">^Service Control Manager$</field>
+    <field name="win.system.eventID" type="pcre2">^7036$</field>
+    <field name="win.eventdata.param1" type="pcre2">(?i)^wazuh</field>
+    <field name="win.eventdata.param2" type="pcre2">(?i)^stopped$</field>
+    <description>Windows: Wazuh agent service stopped (event 7036)</description>
+    <mitre>
+      <id>T1562.001</id>
+    </mitre>
+    <group>windows,windows_defender,defense_evasion,custom_sentinel,</group>
+  </rule>
+
+  <!-- Display name differs between Windows editions (Windows Defender Antivirus Service on Windows Server 2019, Microsoft Defender Antivirus Service on newer versions). -->
+  <rule id="101203" level="10">
+    <if_sid>61100</if_sid>
+    <field name="win.system.providerName" type="pcre2">^Service Control Manager$</field>
+    <field name="win.system.eventID" type="pcre2">^7036$</field>
+    <field name="win.eventdata.param1" type="pcre2">(?i)^(?:microsoft defender antivirus service|windows defender antivirus service)$</field>
+    <field name="win.eventdata.param2" type="pcre2">(?i)^stopped$</field>
+    <description>Windows: Microsoft Defender Antivirus service stopped (event 7036)</description>
+    <mitre>
+      <id>T1562.001</id>
+    </mitre>
+    <group>windows,windows_defender,defense_evasion,custom_sentinel,</group>
+  </rule>
+
+  <rule id="101205" level="8">
+    <if_sid>61100</if_sid>
+    <field name="win.system.providerName" type="pcre2">^Service Control Manager$</field>
+    <field name="win.system.eventID" type="pcre2">^7036$</field>
+    <field name="win.eventdata.param1" type="pcre2">(?i)^windows defender firewall$</field>
+    <field name="win.eventdata.param2" type="pcre2">(?i)^stopped$</field>
+    <description>Windows: Windows Defender Firewall service stopped (event 7036)</description>
+    <mitre>
+      <id>T1562.004</id>
+    </mitre>
+    <group>windows,windows_defender,defense_evasion,custom_sentinel,</group>
+  </rule>
+
+  <rule id="101207" level="10">
+    <if_sid>67027</if_sid>
+    <field name="win.eventdata.newProcessName" type="pcre2">(?i)(?:^|[\\/])(?:powershell|pwsh|reg)\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(?:Set-MpPreference\b[^\r\n]*-DisableRealtimeMonitoring|\bDisableRealtimeMonitoring\b)</field>
+    <description>Windows: Defender real-time protection disabled via command line (event 4688)</description>
+    <mitre>
+      <id>T1562.001</id>
+    </mitre>
+    <group>windows,windows_defender,execution,defense_evasion,custom_sentinel,</group>
+  </rule>
+
+  <rule id="101209" level="8">
+    <if_sid>67027</if_sid>
+    <field name="win.eventdata.newProcessName" type="pcre2">(?i)(?:^|[\\/])(?:powershell|pwsh|reg)\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)Add-MpPreference\b[^\r\n]*-Exclusion</field>
+    <description>Windows: Defender exclusion added via command line (event 4688)</description>
+    <mitre>
+      <id>T1562.001</id>
+    </mitre>
+    <group>windows,windows_defender,execution,defense_evasion,custom_sentinel,</group>
+  </rule>
+
+</group>
