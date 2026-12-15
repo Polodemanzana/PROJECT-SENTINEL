@@ -1,0 +1,131 @@
+<!-- PROJECT SENTINEL | Windows PowerShell
+     Original source file: windows/windows_powershell.xml
+     Load order: 15 of 16
+     Wazuh target: 4.14.x
+-->
+<group name="custom_sentinel,">
+
+<rule id="100981" level="10">
+    <if_sid>91802</if_sid>
+    <field name="win.eventdata.scriptBlockText" type="pcre2">(?i)(?:DownloadString|DownloadFile|Net\.WebClient|Invoke-WebRequest|\biwr\b|Start-BitsTransfer)</field>
+    <description>PowerShell: script block downloads content (4104)</description>
+    <mitre>
+      <id>T1059.001</id>
+      <id>T1105</id>
+    </mitre>
+    <group>windows,windows_powershell,powershell,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100983" level="10">
+    <if_sid>91837</if_sid>
+    <field name="win.eventdata.scriptBlockText" type="pcre2">(?i)(?:DownloadString|DownloadFile|Net\.WebClient|Invoke-WebRequest|\biwr\b|Start-BitsTransfer|https?:\/\/)</field>
+    <description>PowerShell: download cradle combined with Invoke-Expression (4104)</description>
+    <mitre>
+      <id>T1059.001</id>
+      <id>T1105</id>
+    </mitre>
+    <group>windows,windows_powershell,powershell,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100985" level="10">
+    <if_sid>91802</if_sid>
+    <field name="win.eventdata.scriptBlockText" type="pcre2">(?i)Add-MpPreference\b[^\r\n]*-Exclusion(?:Path|Process|Extension|IPAddress)\b</field>
+    <description>PowerShell: Windows Defender exclusion added (4104)</description>
+    <mitre>
+      <id>T1562.001</id>
+    </mitre>
+    <group>windows,windows_powershell,powershell,defense_evasion,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100987" level="10">
+    <if_sid>91802</if_sid>
+    <field name="win.eventdata.scriptBlockText" type="pcre2">(?i)Set-MpPreference\b[^\r\n]*(?:-DisableRealtimeMonitoring|-DisableIOAVProtection|-DisableBehaviorMonitoring|-DisableScriptScanning|-DisableBlockAtFirstSeen)\b</field>
+    <description>PowerShell: Windows Defender real-time or behavior protection disabled (4104)</description>
+    <mitre>      <id>T1562.001</id>
+    </mitre>
+    <group>windows,windows_powershell,powershell,defense_evasion,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100989" level="10">
+    <if_sid>91802</if_sid>
+    <field name="win.eventdata.scriptBlockText" type="pcre2">(?i)Set-NetFirewallProfile\b[^\r\n]*-Enabled\s+(?:False|\$false|0)\b</field>
+    <description>PowerShell: Windows Firewall profile disabled (4104)</description>
+    <mitre>
+      <id>T1562.004</id>
+    </mitre>
+    <group>windows,windows_powershell,powershell,defense_evasion,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100991" level="8">
+    <if_sid>91802</if_sid>
+    <field name="win.eventdata.scriptBlockText" type="pcre2">(?i)\bRegister-ScheduledTask\b</field>
+    <description>PowerShell: scheduled task registered (4104)</description>
+    <mitre>
+      <id>T1053.005</id>
+    </mitre>
+    <group>windows,windows_powershell,powershell,persistence,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100993" level="9">
+    <if_sid>91802</if_sid>
+    <field name="win.eventdata.scriptBlockText" type="pcre2">(?i)(?:\bClear-EventLog\b|\bwevtutil(?:\.exe)?\s+cl\b|\bRemove-EventLog\b)</field>
+    <description>PowerShell: event log cleared (4104)</description>
+    <mitre>
+      <id>T1070.001</id>
+    </mitre>
+    <group>windows,windows_powershell,powershell,defense_evasion,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100995" level="8">
+    <if_sid>91802</if_sid>
+    <field name="win.eventdata.scriptBlockText" type="pcre2">(?i)\bNew-LocalUser\b</field>
+    <description>PowerShell: local user account created (4104)</description>
+    <mitre>
+      <id>T1136.001</id>
+    </mitre>
+    <group>windows,windows_powershell,powershell,account_changed,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100997" level="10">
+    <if_sid>91802</if_sid>
+    <field name="win.eventdata.scriptBlockText" type="pcre2">(?i)\bAdd-LocalGroupMember\b[^\r\n]*-Group\s+['\"]?(?:Administrators|Remote Desktop Users)\b</field>
+    <description>PowerShell: user added to a privileged local group (4104)</description>
+    <mitre>
+      <id>T1098</id>
+    </mitre>
+    <group>windows,windows_powershell,powershell,account_changed,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100999" level="10">
+    <if_sid>91802</if_sid>
+    <field name="win.eventdata.scriptBlockText" type="pcre2">(?i)(?:amsiInitFailed|AmsiUtils|amsiContext|amsiSession)</field>
+    <description>PowerShell: AMSI bypass indicators in script block (4104)</description>
+    <mitre>
+      <id>T1562.001</id>
+    </mitre>
+    <group>windows,windows_powershell,powershell,defense_evasion,custom_sentinel,</group>
+  </rule>
+
+  <rule id="101001" level="12">
+    <if_sid>91802</if_sid>
+    <field name="win.eventdata.scriptBlockText" type="pcre2">(?i)(?:sekurlsa|lsadump|comsvcs\.dll[^\r\n]*MiniDump|procdump[^\r\n]*lsass|lsass[^\r\n]*\.dmp)</field>
+    <description>PowerShell: LSASS credential dumping indicators in script block (4104)</description>
+    <mitre>
+      <id>T1003.001</id>
+    </mitre>
+    <group>windows,windows_powershell,powershell,credential_access,custom_sentinel,</group>
+  </rule>
+
+  <rule id="101003" level="10">
+    <if_sid>67027</if_sid>
+    <field name="win.eventdata.newProcessName" type="pcre2">(?i)(?:^|[\\/])(?:powershell|pwsh)\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\s[-\/](?:e|ec|ea|en|enc|encodedcommand)\b</field>
+    <description>Windows: PowerShell executed with an encoded command (event 4688)</description>
+    <mitre>
+      <id>T1059.001</id>
+      <id>T1027</id>
+    </mitre>
+    <group>windows,windows_powershell,execution,powershell,custom_sentinel,</group>
+  </rule>
+
+</group>
