@@ -1,0 +1,62 @@
+<!-- PROJECT SENTINEL | Windows correlation rules
+     Original source file: correlation/windows_correlation.xml
+     Load order: 10 of 16
+     Wazuh target: 4.14.x
+-->
+<group name="custom_sentinel,">
+
+<!-- same_field compares the dynamic field win.eventdata.ipAddress across matches in one logtest session or live history. -->
+  <rule id="101501" level="10" frequency="5" timeframe="120">
+    <if_matched_sid>60122</if_matched_sid>
+    <same_field>win.eventdata.ipAddress</same_field>
+    <description>Windows: multiple logon failures from the same source IP (5 in 120 seconds)</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>windows,windows_correlation,authentication_failures,sentinel_win_bruteforce,custom_sentinel,</group>
+  </rule>
+
+  <!-- A successful RDP logon (logonType 10) is handled by native 92653 and custom 100709 before this rule. This rule covers network logons (logonType 3) from the same IP. -->
+  <rule id="101503" level="12" timeframe="300">
+    <if_sid>92651</if_sid>
+    <if_matched_sid>101501</if_matched_sid>
+    <same_field>win.eventdata.ipAddress</same_field>
+    <description>Windows: successful logon after repeated failures from the same source IP</description>
+    <mitre>
+      <id>T1078</id>
+      <id>T1110</id>
+    </mitre>
+    <group>windows,windows_correlation,authentication_success,custom_sentinel,</group>
+  </rule>
+
+  <rule id="101505" level="10" frequency="3" timeframe="120">
+    <if_matched_sid>100703</if_matched_sid>
+    <same_field>win.eventdata.targetUserName</same_field>
+    <description>AD: repeated Kerberos pre-authentication failures for the same account (3 in 120 seconds)</description>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+    <group>windows,windows_correlation,authentication_failures,custom_sentinel,</group>
+  </rule>
+
+  <rule id="101507" level="12" timeframe="900">
+    <if_sid>60154, 60159, 60167</if_sid>
+    <if_matched_sid>100805</if_matched_sid>
+    <description>AD: account created and added to a privileged group within 15 minutes</description>
+    <mitre>
+      <id>T1098</id>
+      <id>T1136.002</id>
+    </mitre>
+    <group>windows,windows_correlation,account_changed,privilege_escalation,custom_sentinel,</group>
+  </rule>
+
+  <rule id="101509" level="10" frequency="10" timeframe="300">
+    <if_matched_sid>60122</if_matched_sid>
+    <description>Windows: high volume of logon failures (10 in 300 seconds, any source)</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>windows,windows_correlation,authentication_failures,sentinel_win_bruteforce,custom_sentinel,</group>
+  </rule>
+
+</group>
