@@ -19,7 +19,7 @@ Reference document for designing, deploying, configuring, integrating, and valid
 |---|---|---|
 | Installation | [Installing Zeek](https://docs.zeek.org/en/current/install.html) | Install Zeek on the selected Linux server. |
 | Running Zeek | [Invoking Zeek](https://docs.zeek.org/en/current/quickstart.html#invoking-zeek) | Execute Zeek against an interface or packet capture. |
-| ZeekControl | [ZeekControl](https://docs.zeek.org/en/current/zeekctl/index.html) | Manage Zeek deployments and processes. |
+| ZeekControl | [ZeekControl](https://docs.zeek.org/en/current/tutorial/invoking-zeekctl.html) | Manage Zeek deployments and processes. |
 | Cluster deployment | [Cluster Setup](https://docs.zeek.org/en/current/cluster/index.html) | Reference for scaling beyond a single sensor. |
 | Troubleshooting | [Troubleshooting](https://docs.zeek.org/en/current/troubleshooting.html) | Diagnose deployment and analysis issues. |
 
@@ -38,7 +38,7 @@ Reference document for designing, deploying, configuring, integrating, and valid
 |---|---|---|
 | Scripting language | [Zeek Script Reference](https://docs.zeek.org/en/current/reference/index.html) | Understand the language used to extend analysis. |
 | Scripts and events | [Zeek scripting](https://docs.zeek.org/en/current/scripting/index.html) | Develop or adapt event-based detections if required. |
-| Package manager | [Zeek Package Manager](https://docs.zeek.org/en/current/frameworks/package.html) | Review and manage optional packages. |
+| Package manager | [Zeek Package Manager](https://docs.zeek.org/projects/package-manager/en/stable/) | Review and manage optional packages. |
 
 ## 5. Integration with PROJECT SENTINEL
 

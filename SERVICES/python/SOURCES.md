@@ -51,7 +51,7 @@ Reference document for developing, maintaining, integrating, and validating Pyth
 | Topic | Source | Use in the project |
 |---|---|---|
 | Python security guidance | [Python documentation](https://docs.python.org/3/) | Review safe use of standard-library features. |
-| Dependency vulnerabilities | [pip audit](https://pip.pypa.io/en/stable/cli/pip_audit/) | Check installed Python dependencies for known vulnerabilities. |
+| Dependency vulnerabilities | [pip-audit](https://pypi.org/project/pip-audit/) | Check installed Python dependencies for known vulnerabilities. |
 | Secrets management | [OWASP Secrets Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html) | Avoid committing API keys, passwords, and tokens. |
 | Logging guidance | [OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) | Avoid logging secrets and sensitive data. |
 
@@ -61,7 +61,7 @@ Reference document for developing, maintaining, integrating, and validating Pyth
 |---|---|---|
 | Wazuh API | [Wazuh API documentation](https://documentation.wazuh.com/current/user-manual/api/index.html) | Retrieve agent, alert, and monitoring information. |
 | TheHive API | [TheHive API documentation](https://docs.strangebee.com/thehive/api-docs/) | Create or retrieve incident-management objects. |
-| Cortex API | [Cortex API documentation](https://docs.strangebee.com/cortex/api/) | Request observable analysis where configured. |
+| Cortex API | [Cortex API documentation](https://docs.strangebee.com/cortex/api/api-guide/) | Request observable analysis where configured. |
 | MISP API | [MISP Automation](https://www.circl.lu/doc/misp/automation/) | Query threat-intelligence information. |
 | OPNsense API | [OPNsense API](https://docs.opnsense.org/development/api.html) | Integrate permitted firewall operations through authenticated endpoints. |
 
@@ -75,7 +75,7 @@ Reference document for developing, maintaining, integrating, and validating Pyth
 | Logging | [Logging HOWTO](https://docs.python.org/3/howto/logging.html) | Verify that execution results and errors are recorded without secrets. |
 | SMTP delivery | [smtplib](https://docs.python.org/3/library/smtplib.html), [Google app passwords](https://support.google.com/accounts/answer/185833) | Connect to Gmail using SMTP over SSL, authenticate, and send a test message. |
 | HTML email safety | [html module](https://docs.python.org/3/library/html.html) | Verify that alert fields containing HTML-special characters are escaped before rendering. |
-| Dependency audit | [pip audit](https://pip.pypa.io/en/stable/cli/pip_audit/) | Review dependencies for known vulnerabilities. |
+| Dependency audit | [pip-audit](https://pypi.org/project/pip-audit/) | Review dependencies for known vulnerabilities. |
 
 ## 8. Official Repositories and Community
 

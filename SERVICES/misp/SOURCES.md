@@ -17,7 +17,7 @@ Reference document for designing, deploying, configuring, integrating, and valid
 
 | Topic | Source | Use in the project |
 |---|---|---|
-| Installation | [MISP installation guide](https://www.misp-project.org/INSTALL/) | Review supported installation approaches and prerequisites. |
+| Installation | [MISP installation guide](https://www.misp-project.org/download/) | Review supported installation approaches and prerequisites. |
 | Administration | [MISP Book](https://www.circl.lu/doc/misp/) | Configure users, organisations, permissions, and platform settings. |
 | Configuration | [MISP configuration documentation](https://www.misp-project.org/documentation/) | Review platform settings and operational options. |
 | Updates | [MISP GitHub releases](https://github.com/MISP/MISP/releases) | Track release notes and version changes. |
@@ -27,8 +27,8 @@ Reference document for designing, deploying, configuring, integrating, and valid
 | Topic | Source | Use in the project |
 |---|---|---|
 | Events and attributes | [MISP Book](https://www.circl.lu/doc/misp/) | Structure threat intelligence information. |
-| Feeds | [MISP feeds](https://www.circl.lu/doc/misp/feeds/) | Import external threat intelligence sources. |
-| Taxonomies | [MISP taxonomies](https://www.circl.lu/doc/misp/taxonomies/) | Classify events and indicators consistently. |
+| Feeds | [MISP feeds](https://www.circl.lu/doc/misp/managing-feeds/) | Import external threat intelligence sources. |
+| Taxonomies | [MISP taxonomies](https://www.circl.lu/doc/misp/taxonomy/) | Classify events and indicators consistently. |
 | Warning lists | [MISP warning lists](https://www.circl.lu/doc/misp/warninglists/) | Reduce false positives involving known benign indicators. |
 | Galaxy clusters | [MISP galaxies](https://www.circl.lu/doc/misp/galaxy/) | Add context about threat actors, tools, and techniques. |
 
@@ -47,7 +47,7 @@ Reference document for designing, deploying, configuring, integrating, and valid
 |---|---|---|
 | Create an event | [MISP Book](https://www.circl.lu/doc/misp/) | Create a clearly labelled internal test event. |
 | Add an attribute | [MISP Book](https://www.circl.lu/doc/misp/) | Add a harmless test indicator and review its type and context. |
-| Feed synchronisation | [MISP feeds](https://www.circl.lu/doc/misp/feeds/) | Enable a suitable feed and verify import and update behaviour. |
+| Feed synchronisation | [MISP feeds](https://www.circl.lu/doc/misp/managing-feeds/) | Enable a suitable feed and verify import and update behaviour. |
 | API query | [MISP Automation](https://www.circl.lu/doc/misp/automation/) | Query the test event through an API key with limited permissions. |
 | Indicator enrichment | [PyMISP](https://github.com/MISP/PyMISP) | Query a test indicator and record the returned context. |
 

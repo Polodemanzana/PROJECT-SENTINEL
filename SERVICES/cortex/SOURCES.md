@@ -25,8 +25,8 @@ Reference document for designing, deploying, configuring, integrating, and valid
 
 | Topic | Source | Use in the project |
 |---|---|---|
-| API reference | [Cortex API documentation](https://docs.strangebee.com/cortex/api/) | Integrate Cortex with TheHive and automation workflows. |
-| API authentication | [Cortex API documentation](https://docs.strangebee.com/cortex/api/) | Configure secure API access and permissions. |
+| API reference | [Cortex API documentation](https://docs.strangebee.com/cortex/api/api-guide/) | Integrate Cortex with TheHive and automation workflows. |
+| API authentication | [Cortex API documentation](https://docs.strangebee.com/cortex/api/api-guide/) | Configure secure API access and permissions. |
 | TheHive integration | [TheHive documentation](https://docs.strangebee.com/thehive/) | Understand how Cortex analysis can support investigations in TheHive. |
 
 ## 4. Practical Validation Scenarios
@@ -35,7 +35,7 @@ Reference document for designing, deploying, configuring, integrating, and valid
 |---|---|---|
 | Observable analysis | [Cortex documentation](https://docs.strangebee.com/cortex/) | Submit a harmless test observable to an available analyzer. |
 | Analyzer execution | [Cortex installation and configuration](https://docs.strangebee.com/cortex/installation-and-configuration/) | Verify that an analyzer executes and returns a structured report. |
-| API access | [Cortex API](https://docs.strangebee.com/cortex/api/) | Perform an authenticated API request using a dedicated test account. |
+| API access | [Cortex API](https://docs.strangebee.com/cortex/api/api-guide/) | Perform an authenticated API request using a dedicated test account. |
 | TheHive workflow | [TheHive documentation](https://docs.strangebee.com/thehive/) | Verify that an investigation can use Cortex analysis results where integration is configured. |
 
 ## 5. Official Repositories and Community
