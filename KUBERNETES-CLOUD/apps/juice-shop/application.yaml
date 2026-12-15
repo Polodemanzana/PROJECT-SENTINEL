@@ -1,0 +1,21 @@
+# OWASP Juice Shop: intentionally vulnerable company app used in the attack scenarios.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: juice-shop
+  namespace: argocd
+  annotations:
+    # After the Kyverno policies, so it is admitted under the enforced baseline.
+    argocd.argoproj.io/sync-wave: "2"
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Polodemanzana/PROJECT-SENTINEL.git
+    targetRevision: main
+    path: KUBERNETES-CLOUD/apps/juice-shop/manifests
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: apps
+  syncPolicy:
+    automated: {prune: true, selfHeal: true}
+    syncOptions: [CreateNamespace=true]

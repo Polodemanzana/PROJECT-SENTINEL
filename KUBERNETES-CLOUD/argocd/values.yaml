@@ -1,0 +1,19 @@
+# Argo CD Helm values (chart argo/argo-cd 10.20.12). Lean install for the lab.
+dex:
+  enabled: false
+notifications:
+  enabled: false
+configs:
+  cm:
+    # Lets sync waves wait for child Applications to be Healthy (app of apps).
+    resource.customizations.health.argoproj.io_Application: |
+      hs = {}
+      hs.status = "Progressing"
+      hs.message = ""
+      if obj.status ~= nil and obj.status.health ~= nil then
+        hs.status = obj.status.health.status
+        if obj.status.health.message ~= nil then
+          hs.message = obj.status.health.message
+        end
+      end
+      return hs

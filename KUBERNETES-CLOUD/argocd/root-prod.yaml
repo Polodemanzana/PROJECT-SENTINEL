@@ -1,0 +1,19 @@
+# Root Application (app of apps) for the production K3s nodes.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: root
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Polodemanzana/PROJECT-SENTINEL.git
+    targetRevision: main
+    path: KUBERNETES-CLOUD/overlays/prod
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

@@ -1,0 +1,38 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: falco
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  project: default
+  source:
+    repoURL: https://falcosecurity.github.io/charts
+    chart: falco
+    targetRevision: 9.2.2
+    helm:
+      valuesObject:
+        driver:
+          kind: modern_ebpf
+        # The chart's default CRI sockets already include /run/k3s/containerd/containerd.sock.
+        falco:
+          json_output: true
+          # Read by the Wazuh agent on each node (localfile, json). Falco does not rotate it.
+          file_output:
+            enabled: true
+            keep_alive: false
+            filename: /var/log/falco/events.json
+        mounts:
+          volumes:
+            - name: falco-events
+              hostPath: {path: /var/log/falco, type: DirectoryOrCreate}
+          volumeMounts:
+            - name: falco-events
+              mountPath: /var/log/falco
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: falco
+  syncPolicy:
+    automated: {prune: true, selfHeal: true}
+    syncOptions: [CreateNamespace=true, ServerSideApply=true]

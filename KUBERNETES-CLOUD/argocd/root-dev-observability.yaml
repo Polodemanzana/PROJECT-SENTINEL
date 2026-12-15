@@ -1,0 +1,19 @@
+# Optional in staging: Prometheus, Grafana, Loki and Alloy (~1.3 GB RAM more).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: root-observability
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Polodemanzana/PROJECT-SENTINEL.git
+    targetRevision: main
+    path: KUBERNETES-CLOUD/monitoring
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

@@ -1,0 +1,25 @@
+# PROJECT SENTINEL staging (k3d, K3s v1.35.5-k3s1) - 15/12/2026 18:24:45
+
+$ kubectl get validatingpolicies.policies.kyverno.io -o custom-columns=POLICY:.metadata.name,ACTIONS:.spec.validationActions
+POLICY                           ACTIONS
+disallow-capabilities            [Deny]
+disallow-host-namespaces         [Deny]
+disallow-host-path               [Deny]
+disallow-host-ports              [Deny]
+disallow-host-probes             [Deny]
+disallow-host-process            [Deny]
+disallow-privileged-containers   [Deny]
+disallow-proc-mount              [Deny]
+disallow-selinux                 [Deny]
+restrict-apparmor-profiles       [Deny]
+restrict-seccomp                 [Deny]
+restrict-sysctls                 [Deny]
+
+$ kubectl -n apps run priv-test --image=alpine --restart=Never --privileged -- sleep 60
+Error from server: admission webhook "vpol.validate.kyverno.svc-fail-finegrained-disallow-privileged-containers" denied the request: Policy disallow-privileged-containers failed: Privileged mode is disallowed. The fields spec.containers[*].securityContext.privileged and spec.initContainers[*].securityContext.privileged must be unset or set to `false`.
+
+$ kubectl -n apps get pod priv-test
+Error from server (NotFound): pods "priv-test" not found
+
+$ docker exec k3d-sentinel-server-0 grep '"priv-test"' /var/log/kubernetes/audit.log | tail -1
+{"kind":"Event","apiVersion":"audit.k8s.io/v1","level":"Metadata","auditID":"e2f1ea5c-5ded-47ea-9940-eed27f11d0dd","stage":"ResponseComplete","requestURI":"/api/v1/namespaces/apps/pods?fieldManager=kubectl-run","verb":"create","user":{"username":"system:admin","groups":["system:masters","system:authenticated"],"extra":{"authentication.kubernetes.io/credential-id":["X509SHA256=87c1285fb2375d05ad52fb320be07493a1f691f57db57455d9f7d7576af1a445"]}},"sourceIPs":["172.18.0.1"],"userAgent":"kubectl.exe/v1.37.4 (windows/amd64) kubernetes/f1f5c45","objectRef":{"resource":"pods","namespace":"apps","name":"priv-test","apiVersion":"v1"},"responseStatus":{"metadata":{},"status":"Failure","message":"admission webhook \"vpol.validate.kyverno.svc-fail-finegrained-disallow-privileged-containers\" denied the request: Policy disallow-privileged-containers failed: Privileged mode is disallowed. The fields spec.containers[*].securityContext.privileged and spec.initContainers[*].securityContext.privileged must be unset or set to `false`.","code":400},"requestReceivedTimestamp":"2026-12-15T17:24:46.043828Z","stageTimestamp":"2026-12-15T17:24:46.050450Z","annotations":{"authorization.k8s.io/decision":"allow","authorization.k8s.io/reason":"","pod-security.kubernetes.io/enforce-policy":"privileged:latest"}}
