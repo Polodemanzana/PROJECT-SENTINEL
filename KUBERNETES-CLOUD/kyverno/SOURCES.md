@@ -8,7 +8,7 @@ Reference document for the admission and security policies of the PROJECT SENTIN
 
 | Topic | Source | Use in the project |
 |---|---|---|
-| Pod Security Standards policies | [Kyverno — Pod Security](https://kyverno.io/policies/pod-security) | Baseline and restricted policy sets used by the `kyverno-policies` chart. |
+| Pod Security Standards policies | [Kyverno — Pod Security](https://kyverno.io/docs/pod-security/) | Baseline and restricted policy sets used by the `kyverno-policies` chart. |
 | Policy chart values | [kyverno-policies values](https://github.com/kyverno/kyverno/blob/main/charts/kyverno-policies/values.yaml) | `podSecurityStandard`, `validationFailureAction`, and namespace exclusions (`vpolExclude`). |
 
 ## 2. Applying These Sources to the TFG
