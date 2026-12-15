@@ -1,0 +1,105 @@
+<!-- PROJECT SENTINEL | Linux system and service security
+     Original source file: linux/linux_system_security.xml
+     Load order: 07 of 16
+     Wazuh target: 4.14.x
+-->
+<group name="custom_sentinel,">
+
+<rule id="100601" level="6">
+    <if_group>audit</if_group>
+    <field name="audit.exe" type="pcre2">(?i)/(?:usr/)?sbin/(?:insmod|modprobe)$</field>
+    <description>Auditd: kernel module utility executed (insmod or modprobe)</description>
+    <mitre>
+      <id>T1547.006</id>
+    </mitre>
+    <group>linux,linux_system_security,audit,defense_evasion,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100603" level="6">
+    <if_group>audit</if_group>
+    <field name="audit.exe" type="pcre2">(?i)/(?:usr/)?sbin/(?:ufw|ip6?tables|nft)$</field>
+    <description>Auditd: firewall configuration command executed (ufw, iptables or nft)</description>
+    <mitre>
+      <id>T1562.004</id>
+    </mitre>
+    <group>linux,linux_system_security,audit,defense_evasion,custom_sentinel,</group>
+  </rule>
+
+  <!-- Low severity. Package updates and scripts can use wget/curl; use it for correlation and review. -->
+  <rule id="100605" level="4">
+    <if_group>audit</if_group>
+    <field name="audit.exe" type="pcre2">(?i)/(?:usr/)?bin/(?:wget|curl)$</field>
+    <description>Auditd: download utility executed (wget or curl)</description>
+    <mitre>
+      <id>T1105</id>
+    </mitre>
+    <group>linux,linux_system_security,audit,custom_sentinel,</group>
+  </rule>
+
+  <!-- Assumes chmod is called without options before the mode (a0=chmod, a1=mode). -->
+  <rule id="100607" level="8">
+    <if_group>audit</if_group>
+    <field name="audit.execve.a0" type="pcre2">(?i)(?:^|/)chmod$</field>
+    <field name="audit.execve.a1" type="pcre2">^(?:u\+s|g\+s|[2467][0-7]{3})$</field>
+    <description>Auditd: chmod applied a setuid or setgid mode</description>
+    <mitre>
+      <id>T1548.001</id>
+    </mitre>
+    <group>linux,linux_system_security,audit,privilege_escalation,custom_sentinel,</group>
+  </rule>
+
+  <!-- Administrators may use chattr for hardening; review before escalation. -->
+  <rule id="100609" level="6">
+    <if_group>audit</if_group>
+    <field name="audit.execve.a0" type="pcre2">(?i)(?:^|/)chattr$</field>
+    <description>Auditd: chattr executed to change file attributes</description>
+    <mitre>
+      <id>T1222.002</id>
+    </mitre>
+    <group>linux,linux_system_security,audit,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100611" level="6">
+    <if_group>audit</if_group>
+    <field name="audit.execve.a0" type="pcre2">(?i)(?:^|/)chage$</field>
+    <description>Auditd: chage executed to change account password aging</description>
+    <mitre>
+      <id>T1098</id>
+    </mitre>
+    <group>linux,linux_system_security,audit,account_changed,custom_sentinel,</group>
+  </rule>
+
+  <!-- Assumes bash -c &lt;command&gt; style invocation (a1=-c, a2=command string). -->
+  <rule id="100613" level="10">
+    <if_group>audit</if_group>
+    <field name="audit.execve.a1" type="pcre2">^-c$</field>
+    <field name="audit.execve.a2" type="pcre2">(?i)(?:wget|curl)\b[^\"]*\|\s*(?:/\S*/)?(?:ba|z|da|k)?sh\b</field>
+    <description>Auditd: shell download-and-execute pipeline (wget or curl piped to a shell)</description>
+    <mitre>
+      <id>T1059.004</id>
+      <id>T1105</id>
+    </mitre>
+    <group>linux,linux_system_security,audit,execution,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100621" level="6">
+    <if_sid>550, 554</if_sid>
+    <field name="file" type="pcre2">^/etc/(?:ufw/.*|nftables\.conf|iptables/rules\.v[46])$</field>
+    <description>FIM: firewall configuration file modified or added</description>
+    <mitre>
+      <id>T1562.004</id>
+    </mitre>
+    <group>linux,linux_system_security,syscheck,defense_evasion,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100623" level="7">
+    <if_sid>550, 554</if_sid>
+    <field name="file" type="pcre2">^/etc/modprobe\.d/[^/]+$</field>
+    <description>FIM: kernel module configuration modified or added</description>
+    <mitre>
+      <id>T1547.006</id>
+    </mitre>
+    <group>linux,linux_system_security,syscheck,custom_sentinel,</group>
+  </rule>
+
+</group>
