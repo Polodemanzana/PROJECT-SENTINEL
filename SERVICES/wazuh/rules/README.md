@@ -1,72 +1,100 @@
-# PROJECT SENTINEL Custom Wazuh Rules
+# PROJECT SENTINEL — Custom Wazuh Rules
 
-This directory contains the project-maintained custom detection rules for the Wazuh 4.14 lab.
+This directory stores the custom detection rules developed for PROJECT SENTINEL. Rules are separated by operating system and detection area so that each file has a clear responsibility and can be maintained independently.
 
-## Current ruleset
-
-- `sentinel_rules.xml`: consolidated, single-file ruleset.
-- Target version: Wazuh 4.14.x (generated for 4.14.10).
-- Custom rule IDs: 100101–101509.
-- Total custom rules: 118.
-- Top-level group: `custom_sentinel`.
-- Coverage: Linux authentication and SSH, users and groups, privilege escalation, persistence, file integrity, system security, Windows authentication, Active Directory, privilege escalation, PowerShell, persistence, Defender, integrity, execution, and cross-event correlation.
-
-The XML file is the version supplied for this repository at the time of writing. It was parsed successfully as XML and contains 118 rule elements with 118 unique IDs. This structural check does **not** prove that every rule matches the intended events on the live Wazuh Manager.
-
-## Important: install this file on its own
-
-The supplied file is explicitly a consolidated ruleset generated from per-category rule files. Install only:
+## Directory structure
 
 ```text
-sentinel_rules.xml
+rules/
+├── README.md
+├── linux/
+│   ├── 01_linux_authentication.xml
+│   ├── 02_linux_users_groups.xml
+│   ├── 04_linux_privilege_escalation.xml
+│   ├── 05_linux_persistence.xml
+│   ├── 06_linux_integrity.xml
+│   └── 07_linux_system_security.xml
+├── correlation/
+│   ├── 03_linux_correlation.xml
+│   └── 10_windows_correlation.xml
+└── windows/
+    ├── 08_windows_active_directory.xml
+    ├── 09_windows_authentication.xml
+    ├── 11_windows_privilege_escalation.xml
+    ├── 12_windows_persistence.xml
+    ├── 13_windows_defender.xml
+    ├── 14_windows_integrity.xml
+    ├── 15_windows_powershell.xml
+    └── 16_windows_execution.xml
 ```
 
-Do not install this consolidated file together with the individual category XML files from which it was generated. Doing so would load duplicate rule IDs.
+## Coverage and rule counts
 
-The repository currently tracks the consolidated file; the individual source-category files, JSON test-case collections, and Python validation utilities were not included in the uploaded artifact.
+| Area | File | Rules |
+|---|---|---:|
+| Linux authentication and SSH | `linux_authentication.xml` | 5 |
+| Linux user and group management | `linux_users_groups.xml` | 5 |
+| Linux correlation rules | `linux_correlation.xml` | 7 |
+| Linux privilege escalation and sudo | `linux_privilege_escalation.xml` | 5 |
+| Linux persistence | `linux_persistence.xml` | 10 |
+| Linux file integrity and critical configuration | `linux_integrity.xml` | 10 |
+| Linux system and service security | `linux_system_security.xml` | 9 |
+| Windows Active Directory | `windows_active_directory.xml` | 7 |
+| Windows authentication | `windows_authentication.xml` | 5 |
+| Windows correlation rules | `windows_correlation.xml` | 5 |
+| Windows privilege escalation and services | `windows_privilege_escalation.xml` | 5 |
+| Windows persistence | `windows_persistence.xml` | 5 |
+| Windows Defender and security controls | `windows_defender.xml` | 5 |
+| Windows file and system integrity | `windows_integrity.xml` | 4 |
+| Windows PowerShell | `windows_powershell.xml` | 12 |
+| Windows suspicious command execution | `windows_execution.xml` | 19 |
+| **Total** | **16 XML files** | **118** |
 
-## Installation on the Wazuh Manager
+Rule IDs are retained from the supplied source. The project rules use the `custom_sentinel` group and category-specific groups.
 
-1. Back up the current custom rules directory.
-2. Copy `sentinel_rules.xml` to `/var/ossec/etc/rules/`.
-3. Ensure ownership and permissions are appropriate for the Wazuh installation.
-4. Run the Wazuh analysis-engine configuration test.
-5. Inspect the complete output for warnings and errors.
-6. Run representative events through `wazuh-logtest` and confirm the expected custom rule IDs.
-7. Only after successful validation, restart the Wazuh Manager and check its service status and logs.
+## File and load order
 
-Example commands (review the backup destination and existing configuration before running):
+The numeric prefixes preserve the order of the sections in the supplied XML. This is intentional: some rules can depend on parent rules defined in another file. Keep this ordering when deploying the files.
+
+The GitHub folders (`linux/`, `windows/`, and `correlation/`) are for source-code organisation. Do not assume that Wazuh recursively loads these subdirectories. For the lab deployment, copy the 16 XML files into the Wazuh custom rules directory as a flat set, preserving their numeric prefixes:
 
 ```bash
-sudo cp -a /var/ossec/etc/rules /var/ossec/etc/rules.backup.$(date +%F-%H%M%S)
-sudo install -o wazuh -g wazuh -m 660 sentinel_rules.xml /var/ossec/etc/rules/sentinel_rules.xml
+sudo install -d -o wazuh -g wazuh /var/ossec/etc/rules
+sudo install -o wazuh -g wazuh -m 660 SERVICES/wazuh/rules/linux/*.xml /var/ossec/etc/rules/
+sudo install -o wazuh -g wazuh -m 660 SERVICES/wazuh/rules/windows/*.xml /var/ossec/etc/rules/
+sudo install -o wazuh -g wazuh -m 660 SERVICES/wazuh/rules/correlation/*.xml /var/ossec/etc/rules/
+```
+
+Run the configuration test and inspect all output before restarting the manager:
+
+```bash
 sudo /var/ossec/bin/wazuh-analysisd -t
 sudo /var/ossec/bin/wazuh-logtest
 ```
 
-If the configuration test reports errors or unexpected warnings, do not restart the Manager until they have been investigated. Use `wazuh-logtest` with representative Linux and Windows events before enabling the rules in the operational lab.
+Check the exact loading behaviour and rule ordering on the installed Wazuh 4.14.10 system before production use. If Wazuh loads files in a different order than expected, adjust the deployment filenames/order based on the observed behaviour and test again.
 
 ## Validation status
 
-| Check | Status |
-|---|---|
-| XML parsing | Passed on the uploaded file |
-| Number of rule elements | 118 |
-| Duplicate custom rule IDs within this file | None found |
-| Wazuh 4.14.10 analysis-engine validation | Pending on the live Manager |
-| Individual event matching with `wazuh-logtest` | Pending |
-| Correlation/time-window behaviour | Pending |
-| End-to-end alert generation and email notification | Pending |
+- Source XML split into 16 category files.
+- Total rule elements: 118.
+- Rule IDs: preserved from the supplied file; no duplicate IDs were found across the source file during the split.
+- Live `wazuh-analysisd -t`: pending.
+- Per-event matching with `wazuh-logtest`: pending.
+- Correlation/time-window behaviour: pending.
+- End-to-end alert and Gmail integration: pending.
 
-## Rule ID and maintenance policy
+## Maintenance
 
-- Keep custom rule IDs in the project's allocated custom range and check for collisions before adding rules.
-- Preserve the `custom_sentinel` group and meaningful category groups.
-- Prefer extending or overriding behaviour through custom files rather than editing Wazuh vendor rules.
-- Document parent rule IDs, required decoders, expected event fields, severity, MITRE ATT&CK mapping, and test evidence for each new rule.
-- After every modification, validate XML syntax, ID uniqueness, Wazuh analysis-engine loading, and representative event matching.
-- Keep secrets, live credentials, and production event data out of this directory.
+1. Edit the file corresponding to the relevant detection category.
+2. Keep the existing IDs unless a deliberate ID migration is documented.
+3. Before adding a rule, check for duplicate IDs across all files and check any `if_sid` or `if_matched_sid` dependencies.
+4. Keep rules in the intended order and document cross-file dependencies.
+5. Validate XML syntax, ID uniqueness, analysis-engine loading, and representative events after every change.
+6. Never commit live credentials, environment files, or sensitive production logs.
 
-## References
+## Related documentation
 
-See [Wazuh Information Sources](../SOURCES.md) for official documentation covering custom rules, XML syntax, decoders, `wazuh-logtest`, and the Wazuh Integrator.
+- [Wazuh service overview](../README.md)
+- [Wazuh information sources and webgraphy](../SOURCES.md)
+- Python Gmail SMTP implementation references: [Python sources](../../python/SOURCES.md)
