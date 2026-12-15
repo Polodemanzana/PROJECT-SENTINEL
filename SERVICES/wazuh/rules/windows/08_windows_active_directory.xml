@@ -1,0 +1,83 @@
+<!-- PROJECT SENTINEL | Windows Active Directory
+     Original source file: windows/windows_active_directory.xml
+     Load order: 08 of 16
+     Wazuh target: 4.14.x
+-->
+<group name="custom_sentinel,">
+
+<rule id="100801" level="6">
+    <if_sid>60103</if_sid>
+    <field name="win.system.providerName" type="pcre2">^Microsoft-Windows-Security-Auditing$</field>
+    <field name="win.system.eventID" type="pcre2">^4724$</field>
+    <description>AD: user password reset (event 4724)</description>
+    <mitre>
+      <id>T1098</id>
+    </mitre>
+    <group>windows,windows_active_directory,account_changed,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100803" level="4">
+    <if_sid>60103</if_sid>
+    <field name="win.system.providerName" type="pcre2">^Microsoft-Windows-Security-Auditing$</field>
+    <field name="win.system.eventID" type="pcre2">^4723$</field>
+    <description>AD: user changed own password (event 4723)</description>
+    <mitre>
+      <id>T1098</id>
+    </mitre>
+    <group>windows,windows_active_directory,account_changed,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100805" level="8">
+    <if_sid>60109</if_sid>
+    <field name="win.system.eventID" type="pcre2">^4720$</field>
+    <description>AD: new user account created (event 4720)</description>
+    <mitre>
+      <id>T1136.002</id>
+    </mitre>
+    <group>windows,windows_active_directory,account_changed,sentinel_ad_account_created,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100807" level="6">
+    <if_sid>60109</if_sid>
+    <field name="win.system.eventID" type="pcre2">^4722$</field>
+    <description>AD: user account enabled (event 4722)</description>
+    <mitre>
+      <id>T1098</id>
+    </mitre>
+    <group>windows,windows_active_directory,account_changed,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100809" level="8">
+    <if_sid>60103</if_sid>
+    <field name="win.system.providerName" type="pcre2">^Microsoft-Windows-Security-Auditing$</field>
+    <field name="win.system.eventID" type="pcre2">^4739$</field>
+    <description>AD: domain security policy changed (event 4739)</description>
+    <mitre>
+      <id>T1484</id>
+    </mitre>
+    <group>windows,windows_active_directory,policy_changed,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100811" level="10">
+    <if_sid>60229</if_sid>
+    <field name="win.eventdata.objectClass" type="pcre2">^groupPolicyContainer$</field>
+    <description>AD: Group Policy object modified (event 5136)</description>
+    <mitre>
+      <id>T1484.001</id>
+    </mitre>
+    <group>windows,windows_active_directory,policy_changed,custom_sentinel,</group>
+  </rule>
+
+  <!-- 4728 is used when DnsAdmins is resolved as a global group, 4732 when it is resolved as a domain-local group. Both are accepted. -->
+  <rule id="100813" level="12">
+    <if_sid>60141, 60144</if_sid>
+    <field name="win.system.eventID" type="pcre2">^4728$|^4732$</field>
+    <field name="win.eventdata.targetUserName" type="pcre2">^(?i:DnsAdmins)$</field>
+    <description>AD: member added to the DnsAdmins group (event 4728 or 4732)</description>
+    <mitre>
+      <id>T1098</id>
+    </mitre>
+    <group>windows,windows_active_directory,account_changed,privilege_escalation,custom_sentinel,</group>
+  </rule>
+
+</group>
