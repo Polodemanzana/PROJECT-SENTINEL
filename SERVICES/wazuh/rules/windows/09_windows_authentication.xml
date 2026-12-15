@@ -1,0 +1,63 @@
+<!-- PROJECT SENTINEL | Windows authentication
+     Original source file: windows/windows_authentication.xml
+     Load order: 09 of 16
+     Wazuh target: 4.14.x
+-->
+<group name="custom_sentinel,">
+
+<rule id="100701" level="6">
+    <if_sid>60103</if_sid>
+    <field name="win.system.providerName" type="pcre2">^Microsoft-Windows-Security-Auditing$</field>
+    <field name="win.system.eventID" type="pcre2">^4648$</field>
+    <description>Windows: explicit credentials used for logon (event 4648)</description>
+    <mitre>
+      <id>T1078</id>
+    </mitre>
+    <group>windows,windows_authentication,authentication,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100703" level="8">
+    <if_sid>60104</if_sid>
+    <field name="win.system.providerName" type="pcre2">^Microsoft-Windows-Security-Auditing$</field>
+    <field name="win.system.eventID" type="pcre2">^4771$</field>
+    <description>Windows: Kerberos pre-authentication failed (event 4771)</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>windows,windows_authentication,authentication_failed,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100705" level="6">
+    <if_sid>60122</if_sid>
+    <field name="win.system.eventID" type="pcre2">^4625$</field>
+    <field name="win.eventdata.logonType" type="pcre2">^10$</field>
+    <description>Windows: Remote Desktop authentication failure (event 4625, logon type 10)</description>
+    <mitre>
+      <id>T1021.001</id>
+      <id>T1110</id>
+    </mitre>
+    <group>windows,windows_authentication,authentication_failed,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100707" level="8">
+    <if_sid>60122</if_sid>
+    <field name="win.eventdata.targetUserName" type="pcre2">^(?i:administrator)$</field>
+    <description>Windows: failed logon for the built-in Administrator account (event 4625)</description>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+    <group>windows,windows_authentication,authentication_failed,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100709" level="8">
+    <if_sid>92653</if_sid>
+    <field name="win.eventdata.targetUserName" type="pcre2">^(?i:administrator)$</field>
+    <description>Windows: Remote Desktop session with the built-in Administrator account</description>
+    <mitre>
+      <id>T1021.001</id>
+      <id>T1078</id>
+    </mitre>
+    <group>windows,windows_authentication,authentication_success,custom_sentinel,</group>
+  </rule>
+
+</group>
