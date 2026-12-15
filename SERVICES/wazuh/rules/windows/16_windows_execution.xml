@@ -1,0 +1,220 @@
+<!-- PROJECT SENTINEL | Windows suspicious command execution
+     Original source file: windows/windows_execution.xml
+     Load order: 16 of 16
+     Wazuh target: 4.14.x
+-->
+<group name="custom_sentinel,">
+
+<rule id="101051" level="8">
+    <if_sid>67027</if_sid>
+    <field name="win.eventdata.newProcessName" type="pcre2">(?i)(?:^|[\\/])certutil\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\s-(?:urlcache|decode|decodehex|split)\b</field>
+    <description>Windows: certutil used to download, decode or split a file</description>
+    <mitre>
+      <id>T1140</id>
+      <id>T1105</id>
+    </mitre>
+    <group>windows,windows_execution,execution,custom_sentinel,</group>
+  </rule>
+
+  <rule id="101053" level="8">
+    <if_sid>67027</if_sid>
+    <field name="win.eventdata.newProcessName" type="pcre2">(?i)(?:^|[\\/])bitsadmin\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\/transfer\b</field>
+    <description>Windows: BITS transfer job created with bitsadmin</description>
+    <mitre>
+      <id>T1197</id>
+      <id>T1105</id>
+    </mitre>
+    <group>windows,windows_execution,execution,custom_sentinel,</group>
+  </rule>
+
+  <rule id="101055" level="8">
+    <if_sid>67027</if_sid>
+    <field name="win.eventdata.newProcessName" type="pcre2">(?i)(?:^|[\\/])mshta\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(?:https?:\/\/|javascript:|vbscript:|\\temp\\|\\users\\public\\)</field>
+    <description>Windows: mshta executed with a remote, script or temporary target</description>
+    <mitre>
+      <id>T1218.005</id>
+    </mitre>
+    <group>windows,windows_execution,execution,custom_sentinel,</group>
+  </rule>
+
+  <rule id="101057" level="8">
+    <if_sid>67027</if_sid>
+    <field name="win.eventdata.newProcessName" type="pcre2">(?i)(?:^|[\\/])regsvr32\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(?:\/i:\s*https?:\/\/|scrobj\.dll)</field>
+    <description>Windows: regsvr32 used with a remote scriptlet or scrobj.dll</description>
+    <mitre>
+      <id>T1218.010</id>
+    </mitre>
+    <group>windows,windows_execution,execution,custom_sentinel,</group>
+  </rule>
+
+  <rule id="101059" level="8">
+    <if_sid>67027</if_sid>
+    <field name="win.eventdata.newProcessName" type="pcre2">(?i)(?:^|[\\/])rundll32\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(?:javascript:|https?:\/\/|\\temp\\|\\appdata\\|\\users\\public\\)</field>
+    <description>Windows: rundll32 executed with a remote or user-writable DLL path</description>
+    <mitre>
+      <id>T1218.011</id>
+    </mitre>
+    <group>windows,windows_execution,execution,custom_sentinel,</group>
+  </rule>
+
+  <rule id="101061" level="8">
+    <if_sid>67027</if_sid>
+    <field name="win.eventdata.newProcessName" type="pcre2">(?i)(?:^|[\\/])wmic\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\bprocess\s+(?:call\s+)?create\b</field>
+    <description>Windows: WMI process creation via wmic process call create</description>
+    <mitre>
+      <id>T1047</id>
+    </mitre>
+    <group>windows,windows_execution,execution,custom_sentinel,</group>
+  </rule>
+
+  <rule id="101063" level="8">
+    <if_sid>67027</if_sid>
+    <field name="win.eventdata.newProcessName" type="pcre2">(?i)(?:^|[\\/])schtasks\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\/create\b</field>
+    <description>Windows: scheduled task created with schtasks</description>
+    <mitre>
+      <id>T1053.005</id>
+    </mitre>
+    <group>windows,windows_execution,execution,persistence,custom_sentinel,</group>
+  </rule>
+
+  <rule id="101065" level="8">
+    <if_sid>67027</if_sid>
+    <field name="win.eventdata.newProcessName" type="pcre2">(?i)(?:^|[\\/])sc\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\b(?:create|delete)\b</field>
+    <description>Windows: service created or deleted with sc.exe</description>
+    <mitre>
+      <id>T1543.003</id>
+    </mitre>
+    <group>windows,windows_execution,execution,persistence,custom_sentinel,</group>
+  </rule>
+
+  <rule id="101067" level="8">
+    <if_sid>67027</if_sid>
+    <field name="win.eventdata.newProcessName" type="pcre2">(?i)(?:^|[\\/])(?:vssadmin|wbadmin)\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(?:delete\s+shadows|delete\s+catalog|delete\s+systemstatebackup)</field>
+    <description>Windows: shadow copies or backup catalog deleted (ransomware behavior)</description>
+    <mitre>
+      <id>T1490</id>
+    </mitre>
+    <group>windows,windows_execution,execution,impact,custom_sentinel,</group>
+  </rule>
+
+  <rule id="101069" level="8">
+    <if_sid>67027</if_sid>
+    <field name="win.eventdata.newProcessName" type="pcre2">(?i)(?:^|[\\/])wevtutil\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\bcl\b|\bclear-log\b</field>
+    <description>Windows: event log cleared with wevtutil</description>
+    <mitre>
+      <id>T1070.001</id>
+    </mitre>
+    <group>windows,windows_execution,execution,defense_evasion,custom_sentinel,</group>
+  </rule>
+
+  <rule id="101071" level="8">
+    <if_sid>67027</if_sid>
+    <field name="win.eventdata.newProcessName" type="pcre2">(?i)(?:^|[\\/])net(?:1)?\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\buser\b[^\r\n]*\/add\b</field>
+    <description>Windows: local user account created with net user /add</description>
+    <mitre>
+      <id>T1136.001</id>
+    </mitre>
+    <group>windows,windows_execution,execution,account_changed,custom_sentinel,</group>
+  </rule>
+
+  <rule id="101073" level="8">
+    <if_sid>67027</if_sid>
+    <field name="win.eventdata.newProcessName" type="pcre2">(?i)(?:^|[\\/])net(?:1)?\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\blocalgroup\b[^\r\n]*\/(?:add|delete)\b</field>
+    <description>Windows: local group membership changed with net localgroup</description>
+    <mitre>
+      <id>T1098</id>
+    </mitre>
+    <group>windows,windows_execution,execution,account_changed,custom_sentinel,</group>
+  </rule>
+
+  <rule id="101075" level="8">
+    <if_sid>67027</if_sid>
+    <field name="win.eventdata.newProcessName" type="pcre2">(?i)(?:^|[\\/])(?:net(?:1)?|sc)\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(?:\bstop\b|\bconfig\b[^\r\n]*\bstart=\s*disabled\b|\bdelete\b)[^\r\n]*\b(?:WinDefend|MpsSvc|wscsvc|WazuhSvc|Sense|EventLog)\b</field>
+    <description>Windows: security service stopped or disabled via net or sc</description>
+    <mitre>
+      <id>T1562.001</id>
+    </mitre>
+    <group>windows,windows_execution,execution,defense_evasion,custom_sentinel,</group>
+  </rule>
+
+  <rule id="101077" level="8">
+    <if_sid>67027</if_sid>
+    <field name="win.eventdata.newProcessName" type="pcre2">(?i)(?:^|[\\/])netsh\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(?:advfirewall\s+set\b[^\r\n]*\bstate\s+off\b|firewall\s+set\s+opmode\s+(?:mode=disable|disable))</field>
+    <description>Windows: firewall disabled with netsh</description>
+    <mitre>
+      <id>T1562.004</id>
+    </mitre>
+    <group>windows,windows_execution,execution,defense_evasion,custom_sentinel,</group>
+  </rule>
+
+  <rule id="101079" level="8">
+    <if_sid>67027</if_sid>
+    <field name="win.eventdata.newProcessName" type="pcre2">(?i)(?:^|[\\/])auditpol\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(?:\/clear|\/set[^\r\n]*:(?:disable|success:disable|failure:disable)|\/remove)</field>
+    <description>Windows: audit policy tampered with auditpol</description>
+    <mitre>
+      <id>T1562.001</id>
+    </mitre>
+    <group>windows,windows_execution,execution,defense_evasion,custom_sentinel,</group>
+  </rule>
+
+  <!-- Rules 101207 and 101209 in windows_defender.xml are evaluated first for Defender command-line events and give more specific alerts. -->
+  <rule id="101081" level="8">
+    <if_sid>67027</if_sid>
+    <field name="win.eventdata.newProcessName" type="pcre2">(?i)(?:^|[\\/])(?:powershell|pwsh|reg)\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(?:Add-MpPreference\b[^\r\n]*-Exclusion|Set-MpPreference\b[^\r\n]*-(?:Disable|MAPS|SubmitSamples)|DisableAntiSpyware\b|DisableRealtimeMonitoring\b)</field>
+    <description>Windows: Defender configuration changed from command line or registry</description>
+    <mitre>
+      <id>T1562.001</id>
+    </mitre>
+    <group>windows,windows_execution,execution,defense_evasion,custom_sentinel,</group>
+  </rule>
+
+  <rule id="101083" level="8">
+    <if_sid>67027</if_sid>
+    <field name="win.eventdata.newProcessName" type="pcre2">(?i)(?:^|[\\/])reg\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\bsave\s+[^\r\n]*(?:\\sam\b|\\system\b|\\security\b)</field>
+    <description>Windows: registry hive saved with reg save (SAM, SYSTEM or SECURITY)</description>
+    <mitre>
+      <id>T1003.002</id>
+    </mitre>
+    <group>windows,windows_execution,execution,credential_access,custom_sentinel,</group>
+  </rule>
+
+  <rule id="101085" level="8">
+    <if_sid>67027</if_sid>
+    <field name="win.eventdata.newProcessName" type="pcre2">(?i)(?:^|[\\/])(?:wscript|cscript)\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(?:\\temp\\|\\appdata\\|\\users\\public\\|\\programdata\\)</field>
+    <description>Windows: wscript or cscript executed from a temporary or user-writable path</description>
+    <mitre>
+      <id>T1059.005</id>
+    </mitre>
+    <group>windows,windows_execution,execution,custom_sentinel,</group>
+  </rule>
+
+  <rule id="101087" level="8">
+    <if_sid>67027</if_sid>
+    <field name="win.eventdata.newProcessName" type="pcre2">(?i)(?:^|[\\/])cmstp\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(?:\/s\b|\/ns\b|\.inf\b|https?:\/\/)</field>
+    <description>Windows: cmstp executed with an INF file, silent switch or URL</description>
+    <mitre>
+      <id>T1218.003</id>
+    </mitre>
+    <group>windows,windows_execution,execution,custom_sentinel,</group>
+  </rule>
+
+</group>
