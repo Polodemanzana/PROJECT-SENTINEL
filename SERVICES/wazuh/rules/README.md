@@ -32,23 +32,23 @@ rules/
 
 | Section | Rules |
 |---|---:|
-| Linux authentication and SSH |  |
-| Linux user and group management |  |
-| Linux correlation |  |
-| Linux privilege escalation and sudo |  |
-| Linux persistence |  |
-| Linux file integrity and critical configuration |  |
-| Linux system and service security |  |
-| Windows Active Directory |  |
-| Windows authentication |  |
-| Windows correlation |  |
-| Windows privilege escalation and services |  |
-| Windows persistence |  |
-| Windows Defender and security controls |  |
-| Windows file and system integrity |  |
-| Windows PowerShell |  |
-| Windows suspicious command execution |  |
-| **Total** | **118 rules across 16 XML files** |
+| Linux authentication and SSH | 5 |
+| Linux user and group management | 5 |
+| Linux correlation | 7 |
+| Linux privilege escalation and sudo | 5 |
+| Linux persistence | 10 |
+| Linux file integrity and critical configuration | 10 |
+| Linux system and service security | 9 |
+| Windows Active Directory | 7 |
+| Windows authentication | 5 |
+| Windows correlation | 5 |
+| Windows privilege escalation and services | 5 |
+| Windows persistence | 5 |
+| Windows Defender and security controls | 5 |
+| Windows file and system integrity | 4 |
+| Windows PowerShell | 12 |
+| Windows suspicious command execution | 19 |
+| **Total** | **118** |
 
 The rule IDs and rule contents were preserved from the supplied XML. All files use the `custom_sentinel` group and category-specific groups.
 
