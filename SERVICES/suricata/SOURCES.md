@@ -11,7 +11,7 @@ Reference document for designing, deploying, configuring, integrating, and valid
 | Official documentation | [Suricata Documentation](https://docs.suricata.io/en/latest/) | Main technical reference. |
 | Introduction | [What is Suricata?](https://docs.suricata.io/en/latest/what-is-suricata.html) | Understand Suricata's role as an IDS, IPS, and network security monitoring engine. |
 | User guide | [User Guide](https://docs.suricata.io/en/latest/userguide/index.html) | Main configuration and operation reference. |
-| Architecture and modes | [Running Suricata](https://docs.suricata.io/en/latest/ manpages/suricata.html) | Review operating modes and execution options. |
+| Architecture and modes | [Running Suricata](https://docs.suricata.io/en/latest/manpages/suricata.html) | Review operating modes and execution options. |
 
 ## 2. Installation and Configuration
 
