@@ -1,0 +1,39 @@
+# PROJECT SENTINEL staging (k3d, K3s v1.35.5-k3s1) - 15/12/2026 18:24:29
+
+$ kubectl get nodes -o wide
+NAME                    STATUS   ROLES           AGE   VERSION        INTERNAL-IP   EXTERNAL-IP   OS-IMAGE           KERNEL-VERSION                      CONTAINER-RUNTIME
+k3d-sentinel-server-0   Ready    control-plane   44m   v1.35.5+k3s1   172.18.0.3    <none>        K3s v1.35.5+k3s1   6.18.58.1-microsoft-standard-WSL2   containerd://2.2.3-k3s1
+
+$ kubectl get pods -A
+NAMESPACE      NAME                                                READY   STATUS      RESTARTS      AGE
+apps           juice-shop-885459c9c-tzjt6                          1/1     Running     0             23s
+argocd         argocd-application-controller-0                     1/1     Running     0             22m
+argocd         argocd-applicationset-controller-5964988c9b-s9j8h   1/1     Running     0             43m
+argocd         argocd-redis-5c69ffc977-2hswh                       1/1     Running     0             43m
+argocd         argocd-repo-server-866c769f69-d8l7d                 1/1     Running     1 (32m ago)   43m
+argocd         argocd-server-fbfcdb85-qr7cw                        1/1     Running     3 (28m ago)   43m
+falco          falco-995nh                                         2/2     Running     0             42m
+kube-system    coredns-8db54c48d-fb5w6                             1/1     Running     0             44m
+kube-system    helm-install-traefik-crd-92xsz                      0/1     Completed   0             44m
+kube-system    helm-install-traefik-fglcn                          0/1     Completed   2             44m
+kube-system    local-path-provisioner-5d9d9885bc-rqq4f             1/1     Running     0             44m
+kube-system    metrics-server-786d997795-lk9jv                     1/1     Running     0             44m
+kube-system    svclb-traefik-9bfb05af-lcbmf                        2/2     Running     0             43m
+kube-system    traefik-9bcdbbd9-5bhlg                              1/1     Running     0             43m
+kyverno        kyverno-admission-controller-758c695576-52nxx       1/1     Running     1 (32m ago)   41m
+kyverno        kyverno-background-controller-86969647b-g9cfb       1/1     Running     0             41m
+kyverno        kyverno-cleanup-controller-678f9f5466-bhzjt         1/1     Running     0             41m
+kyverno        kyverno-migrate-resources-f9bx4                     0/1     Completed   0             40m
+kyverno        kyverno-reports-controller-9c95f666c-js8vx          1/1     Running     0             41m
+trivy-system   trivy-operator-7cb598687c-zdxnl                     1/1     Running     0             42m
+trivy-system   trivy-server-0                                      1/1     Running     0             42m
+
+$ kubectl -n argocd get applications -o custom-columns=APP:.metadata.name,SYNC:.status.sync.status,HEALTH:.status.health.status,REVISION:.spec.source.targetRevision
+APP                 SYNC      HEALTH    REVISION
+falco               Synced    Healthy   9.2.2
+juice-shop          Unknown   Healthy   main
+juice-shop-branch   Synced    Healthy   feat/k8s-staging
+kyverno             Synced    Healthy   3.10.0
+kyverno-policies    Synced    Healthy   3.10.0
+root                Synced    Healthy   feat/k8s-staging
+trivy-operator      Synced    Healthy   0.39.0

@@ -47,6 +47,8 @@ The script prints the port-forward commands and the Grafana password. The passwo
 
 ### Validated in staging (15/12/2026)
 
+Test reports: [TESTS/kubernetes](../TESTS/kubernetes/). Evidence: [EVIDENCE/kubernetes](../EVIDENCE/kubernetes/).
+
 - All Applications Synced/Healthy (security profile and with monitoring).
 - Kyverno rejects a privileged pod in `apps` (`disallow-privileged-containers`).
 - Falco writes alerts to `/var/log/falco/events.json` (for example *Read sensitive file untrusted* after `cat /etc/shadow`).
