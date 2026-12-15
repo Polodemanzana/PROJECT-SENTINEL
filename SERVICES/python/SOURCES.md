@@ -24,7 +24,20 @@ Reference document for developing, maintaining, integrating, and validating Pyth
 | Environment variables | [os module](https://docs.python.org/3/library/os.html) | Read configuration and secrets from the environment rather than hardcoding them. |
 | Argument parsing | [argparse](https://docs.python.org/3/library/argparse.html) | Build maintainable command-line utilities. |
 
-## 3. Backend and Dashboard API
+## 3. Email Notifications and SMTP
+
+| Topic | Source | Use in the project |
+|---|---|---|
+| SMTP client | [smtplib](https://docs.python.org/3/library/smtplib.html) | Establish an authenticated SMTP session and send alert emails. The notification script uses `SMTP_SSL`. |
+| TLS/SSL context | [ssl](https://docs.python.org/3/library/ssl.html) | Create a default SSL context for certificate verification and encrypted SMTP communication. |
+| Email message construction | [email.message](https://docs.python.org/3/library/email.message.html) | Build the email subject, sender, recipient, plain-text body, and HTML alternative. |
+| HTML escaping | [html](https://docs.python.org/3/library/html.html) | Escape alert values before inserting them into the HTML email template. |
+| Gmail app passwords | [Google Account Help — Sign in with app passwords](https://support.google.com/accounts/answer/185833) | Reference for app-password authentication when an application cannot use Google Sign-In. Google requires 2-Step Verification for app passwords. |
+| Gmail mail-client settings | [Google Help — Read Gmail messages on other email clients using POP](https://support.google.com/mail/answer/7104828) | Reference for Gmail server settings, including authenticated SMTP and secure connection options. |
+
+**Implementation note:** the PROJECT SENTINEL notification script connects to `smtp.gmail.com` over SSL on port `465`, authenticates with the Gmail account and an app password, and sends a multipart message containing plain text and HTML. Credentials are loaded from `/var/ossec/etc/email-notifier.env`; the real environment file must not be committed to Git.
+
+## 4. Backend and Dashboard API
 
 | Topic | Source | Use in the project |
 |---|---|---|
@@ -33,7 +46,7 @@ Reference document for developing, maintaining, integrating, and validating Pyth
 | Pydantic | [Pydantic Documentation](https://docs.pydantic.dev/latest/) | Validate structured input and output data. |
 | OpenAPI | [OpenAPI Specification](https://spec.openapis.org/oas/latest.html) | Describe and document REST API interfaces. |
 
-## 4. Security and Development Practices
+## 5. Security and Development Practices
 
 | Topic | Source | Use in the project |
 |---|---|---|
@@ -42,7 +55,7 @@ Reference document for developing, maintaining, integrating, and validating Pyth
 | Secrets management | [OWASP Secrets Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html) | Avoid committing API keys, passwords, and tokens. |
 | Logging guidance | [OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) | Avoid logging secrets and sensitive data. |
 
-## 5. Integration with PROJECT SENTINEL
+## 6. Integration with PROJECT SENTINEL
 
 | Topic | Source | Use in the project |
 |---|---|---|
@@ -52,7 +65,7 @@ Reference document for developing, maintaining, integrating, and validating Pyth
 | MISP API | [MISP Automation](https://www.circl.lu/doc/misp/automation/) | Query threat-intelligence information. |
 | OPNsense API | [OPNsense API](https://docs.opnsense.org/development/api.html) | Integrate permitted firewall operations through authenticated endpoints. |
 
-## 6. Practical Validation Scenarios
+## 7. Practical Validation Scenarios
 
 | Scenario | Source | Proposed test |
 |---|---|---|
@@ -60,16 +73,18 @@ Reference document for developing, maintaining, integrating, and validating Pyth
 | API connectivity | [Requests documentation](https://requests.readthedocs.io/en/latest/) | Query a read-only endpoint and handle success, timeout, and error responses. |
 | Backend endpoint | [FastAPI Tutorial](https://fastapi.tiangolo.com/tutorial/) | Create and test a simple health or status endpoint. |
 | Logging | [Logging HOWTO](https://docs.python.org/3/howto/logging.html) | Verify that execution results and errors are recorded without secrets. |
+| SMTP delivery | [smtplib](https://docs.python.org/3/library/smtplib.html), [Google app passwords](https://support.google.com/accounts/answer/185833) | Connect to Gmail using SMTP over SSL, authenticate, and send a test message. |
+| HTML email safety | [html module](https://docs.python.org/3/library/html.html) | Verify that alert fields containing HTML-special characters are escaped before rendering. |
 | Dependency audit | [pip audit](https://pip.pypa.io/en/stable/cli/pip_audit/) | Review dependencies for known vulnerabilities. |
 
-## 7. Official Repositories and Community
+## 8. Official Repositories and Community
 
 - [Python on GitHub](https://github.com/python): language and ecosystem repositories.
 - [Requests on GitHub](https://github.com/psf/requests): HTTP client library.
 - [FastAPI on GitHub](https://github.com/fastapi/fastapi): API framework.
 - [Pydantic on GitHub](https://github.com/pydantic/pydantic): data validation library.
 
-## 8. Applying These Sources to the TFG
+## 9. Applying These Sources to the TFG
 
 1. Keep each script focused on a clearly defined integration or automation task.
 2. Use a virtual environment and record dependency versions.
@@ -78,12 +93,14 @@ Reference document for developing, maintaining, integrating, and validating Pyth
 5. Use structured logging while avoiding passwords, tokens, and unnecessary personal data.
 6. Document the input, output, required permissions, and failure behaviour of each integration.
 7. Test scripts with synthetic data before connecting them to live services.
+8. For email notifications, use encrypted SMTP, protect app passwords, and keep real credential files outside version control.
 
-## 9. Consultation and Version Log
+## 10. Consultation and Version Log
 
 | Date | Component/topic | Python/library version | Source consulted | Result / notes |
 |---|---|---|---|---|
 | 15/12/2026 | Initial official documentation review | Pending implementation | Python, venv, JSON, Requests, FastAPI, and API documentation | References selected for the planned integration scripts and dashboard backend. |
+| 15/12/2026 | Wazuh alert email notification script | Python 3.12; standard library | Python `smtplib`, `ssl`, `email.message`, `html`; Google app-password and Gmail mail-client help | Implemented HTML/plain-text email notification using Gmail SMTP over SSL (port 465). Manual email delivery test reported successful. Automatic dispatch from a live Wazuh alert must be recorded separately once verified. |
 
 ---
 
