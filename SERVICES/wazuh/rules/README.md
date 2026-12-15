@@ -52,6 +52,12 @@ rules/
 
 The rule IDs and rule contents were preserved from the supplied XML. All files use the `custom_sentinel` group and category-specific groups.
 
+### Severity policy — Linux privilege escalation
+
+- Rule `100301` is set to **level 12**. It detects a shell or shell interpreter launched through `sudo` as root and is treated as a high-priority security event.
+- Rule `100305` remains at **level 12** and detects a root shell launched after repeated failed sudo attempts.
+- The Wazuh Gmail integration threshold configured on the lab manager is **level 8 or higher**; therefore, both rules meet the notification threshold. Runtime configuration and credentials are managed on the SIEM host and are not stored in this repository.
+
 ## Numeric prefixes and rule dependencies
 
 The numeric prefixes preserve the order of the sections in the original file. This order matters because some rules may refer to parent rules in other files. Keep the prefixes when maintaining the ruleset.
