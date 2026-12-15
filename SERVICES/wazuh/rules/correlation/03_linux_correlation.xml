@@ -1,0 +1,82 @@
+<!-- PROJECT SENTINEL | Linux correlation rules
+     Original source file: correlation/linux_correlation.xml
+     Load order: 03 of 16
+     Wazuh target: 4.14.x
+-->
+<group name="custom_sentinel,">
+
+<rule id="101401" level="10" frequency="5" timeframe="60">
+    <if_matched_sid>5716</if_matched_sid>
+    <same_source_ip/>
+    <description>SSH: multiple password authentication failures from the same source IP (5 in 60 seconds)</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>linux,linux_correlation,authentication_failures,sentinel_ssh_bruteforce,custom_sentinel,</group>
+  </rule>
+
+  <rule id="101403" level="10" frequency="10" timeframe="300">
+    <if_matched_sid>5710</if_matched_sid>
+    <description>SSH: distributed invalid-user attempts against one host (10 in 300 seconds)</description>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+    <group>linux,linux_correlation,authentication_failures,sentinel_ssh_bruteforce,custom_sentinel,</group>
+  </rule>
+
+  <rule id="101405" level="10" frequency="4" timeframe="180">
+    <if_matched_sid>100105</if_matched_sid>
+    <same_source_ip/>
+    <description>SSH: repeated failed root authentications from the same source IP (4 in 180 seconds)</description>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+    <group>linux,linux_correlation,authentication_failures,sentinel_root_ssh_failure,sentinel_ssh_bruteforce,custom_sentinel,</group>
+  </rule>
+
+  <rule id="101407" level="12" timeframe="300">
+    <if_sid>5715</if_sid>
+    <if_matched_group>sentinel_ssh_bruteforce</if_matched_group>
+    <same_source_ip/>
+    <description>SSH: successful login after SSH brute-force activity from the same source IP</description>
+    <mitre>
+      <id>T1078</id>
+      <id>T1110</id>
+    </mitre>
+    <group>linux,linux_correlation,authentication_success,custom_sentinel,</group>
+  </rule>
+
+  <rule id="101409" level="13" timeframe="300">
+    <if_sid>5715</if_sid>
+    <if_matched_sid>100105</if_matched_sid>
+    <same_source_ip/>
+    <description>SSH: successful root login after failed root attempts from the same source IP</description>
+    <mitre>
+      <id>T1078</id>
+      <id>T1110.001</id>
+    </mitre>
+    <group>linux,linux_correlation,authentication_success,custom_sentinel,</group>
+  </rule>
+
+  <rule id="101411" level="12" timeframe="900">
+    <if_sid>2961</if_sid>
+    <if_matched_sid>5902</if_matched_sid>
+    <description>Linux: new account added to the sudo group within 15 minutes</description>
+    <mitre>
+      <id>T1098</id>
+      <id>T1136.001</id>
+    </mitre>
+    <group>linux,linux_correlation,account_changed,privilege_escalation,custom_sentinel,</group>
+  </rule>
+
+  <rule id="101413" level="10" frequency="4" timeframe="180">
+    <if_matched_sid>5401</if_matched_sid>
+    <description>Sudo: multiple failed sudo authentication attempts (4 in 180 seconds)</description>
+    <mitre>
+      <id>T1110.001</id>
+      <id>T1548.003</id>
+    </mitre>
+    <group>linux,linux_correlation,privilege_escalation,custom_sentinel,</group>
+  </rule>
+
+</group>
