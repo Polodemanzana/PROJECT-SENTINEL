@@ -1,0 +1,48 @@
+<!-- PROJECT SENTINEL | Windows file and system integrity
+     Original source file: windows/windows_integrity.xml
+     Load order: 14 of 16
+     Wazuh target: 4.14.x
+-->
+<group name="custom_sentinel,">
+
+<rule id="101301" level="10">
+    <if_sid>550, 553, 554</if_sid>
+    <field name="file" type="pcre2">(?i)^[a-z]:\\windows\\system32\\config\\(?:sam|system|security)$</field>
+    <description>FIM: SAM, SYSTEM or SECURITY registry hive modified, added or deleted</description>
+    <mitre>
+      <id>T1565.001</id>
+    </mitre>
+    <group>windows,windows_integrity,syscheck,custom_sentinel,</group>
+  </rule>
+
+  <rule id="101303" level="8">
+    <if_sid>550, 553, 554</if_sid>
+    <field name="file" type="pcre2">(?i)^[a-z]:\\windows\\system32\\drivers\\etc\\hosts$</field>
+    <description>FIM: Windows hosts file modified, added or deleted</description>
+    <mitre>
+      <id>T1565.001</id>
+    </mitre>
+    <group>windows,windows_integrity,syscheck,custom_sentinel,</group>
+  </rule>
+
+  <rule id="101305" level="10">
+    <if_sid>550, 554</if_sid>
+    <field name="file" type="pcre2">(?i)^[a-z]:\\program files(?: \(x86\))?\\ossec-agent\\ossec\.conf$</field>
+    <description>FIM: Wazuh agent configuration modified or added</description>
+    <mitre>
+      <id>T1562.001</id>
+    </mitre>
+    <group>windows,windows_integrity,syscheck,defense_evasion,custom_sentinel,</group>
+  </rule>
+
+  <rule id="101307" level="7">
+    <if_sid>550, 554</if_sid>
+    <field name="file" type="pcre2">(?i)^[a-z]:\\windows\\system32\\grouppolicy(?:users)?\\.+</field>
+    <description>FIM: Group Policy directory modified or added</description>
+    <mitre>
+      <id>T1484.001</id>
+    </mitre>
+    <group>windows,windows_integrity,syscheck,persistence,custom_sentinel,</group>
+  </rule>
+
+</group>
