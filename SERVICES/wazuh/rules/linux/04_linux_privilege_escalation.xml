@@ -5,7 +5,7 @@
 -->
 <group name="custom_sentinel,">
 
-<rule id="100301" level="8">
+<rule id="100301" level="12">
     <if_sid>5402</if_sid>
     <match type="pcre2">COMMAND=(?:\S*/)?(?:ba|z|da|k)?sh(?:\s|$)</match>
     <description>Sudo: root shell or shell interpreter launched with sudo</description>
