@@ -1,0 +1,58 @@
+<!-- PROJECT SENTINEL | Windows persistence
+     Original source file: windows/windows_persistence.xml
+     Load order: 12 of 16
+     Wazuh target: 4.14.x
+-->
+<group name="custom_sentinel,">
+
+<rule id="101101" level="12">
+    <if_sid>60018</if_sid>
+    <field name="win.system.eventID" type="pcre2">^5861$</field>
+    <description>Windows: WMI permanent event consumer registered (event 5861)</description>
+    <mitre>
+      <id>T1546.003</id>
+    </mitre>
+    <group>windows,windows_persistence,persistence,custom_sentinel,</group>
+  </rule>
+
+  <rule id="101103" level="8">
+    <if_sid>60018</if_sid>
+    <field name="win.system.eventID" type="pcre2">^5860$</field>
+    <description>Windows: WMI temporary event consumer registered (event 5860)</description>
+    <mitre>
+      <id>T1546.003</id>
+    </mitre>
+    <group>windows,windows_persistence,persistence,custom_sentinel,</group>
+  </rule>
+
+  <rule id="101105" level="10">
+    <if_sid>91802</if_sid>
+    <field name="win.eventdata.scriptBlockText" type="pcre2">(?i)(?:Register-WmiEvent|Register-CimIndicationEvent|__EventFilter|CommandLineEventConsumer|ActiveScriptEventConsumer)</field>
+    <description>PowerShell: WMI event subscription created (4104)</description>
+    <mitre>
+      <id>T1546.003</id>
+    </mitre>
+    <group>windows,windows_persistence,powershell,persistence,custom_sentinel,</group>
+  </rule>
+
+  <rule id="101107" level="8">
+    <if_sid>550, 554</if_sid>
+    <field name="file" type="pcre2">(?i)^[a-z]:\\users\\.+\\appdata\\roaming\\microsoft\\windows\\start menu\\programs\\startup\\.+|^[a-z]:\\programdata\\microsoft\\windows\\start menu\\programs\\startup\\.+</field>
+    <description>Windows: Startup folder file added or modified</description>
+    <mitre>
+      <id>T1547.001</id>
+    </mitre>
+    <group>windows,windows_persistence,syscheck,persistence,custom_sentinel,</group>
+  </rule>
+
+  <rule id="101109" level="8">
+    <if_sid>550, 554</if_sid>
+    <field name="file" type="pcre2">(?i)^[a-z]:\\windows\\system32\\tasks\\.+</field>
+    <description>Windows: scheduled task file added or modified</description>
+    <mitre>
+      <id>T1053.005</id>
+    </mitre>
+    <group>windows,windows_persistence,syscheck,persistence,custom_sentinel,</group>
+  </rule>
+
+</group>
