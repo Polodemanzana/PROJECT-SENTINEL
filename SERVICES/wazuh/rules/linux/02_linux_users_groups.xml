@@ -1,0 +1,58 @@
+<!-- PROJECT SENTINEL | Linux user and group management
+     Original source file: linux/linux_users_groups.xml
+     Load order: 02 of 16
+     Wazuh target: 4.14.x
+-->
+<group name="custom_sentinel,">
+
+<rule id="100201" level="10">
+    <if_sid>5902</if_sid>
+    <match type="pcre2">\bUID=0(?:,|\s|$)</match>
+    <description>User account created with UID 0 (root-equivalent account)</description>
+    <mitre>
+      <id>T1136.001</id>
+    </mitre>
+    <group>linux,linux_users_groups,adduser,account_changed,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100202" level="7">
+    <if_sid>2960</if_sid>
+    <field name="group" type="pcre2">^(?:admin|wheel|root)$</field>
+    <description>User added to a privileged local group (admin, wheel or root)</description>
+    <mitre>
+      <id>T1098</id>
+    </mitre>
+    <group>linux,linux_users_groups,account_changed,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100203" level="8">
+    <if_sid>2960</if_sid>
+    <field name="group" type="pcre2">^docker$</field>
+    <description>User added to the docker group (effective root access to the host)</description>
+    <mitre>
+      <id>T1098</id>
+    </mitre>
+    <group>linux,linux_users_groups,account_changed,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100204" level="8">
+    <if_sid>5555</if_sid>
+    <match type="pcre2">password changed for root$</match>
+    <description>Root password changed</description>
+    <mitre>
+      <id>T1098</id>
+    </mitre>
+    <group>linux,linux_users_groups,account_changed,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100205" level="10">
+    <if_sid>5901</if_sid>
+    <match type="pcre2">\bGID=0(?:,|\s|$)</match>
+    <description>New group created with GID 0 (root-equivalent group)</description>
+    <mitre>
+      <id>T1098</id>
+    </mitre>
+    <group>linux,linux_users_groups,account_changed,custom_sentinel,</group>
+  </rule>
+
+</group>
