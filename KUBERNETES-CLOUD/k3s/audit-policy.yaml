@@ -1,0 +1,20 @@
+# Kubernetes API audit policy, read by Wazuh from the K3s server node.
+apiVersion: audit.k8s.io/v1
+kind: Policy
+omitStages:
+  - RequestReceived
+rules:
+  # Read-only requests are very noisy and add little security value.
+  - level: None
+    verbs: ["get", "list", "watch"]
+  - level: None
+    resources:
+      - group: "coordination.k8s.io"
+        resources: ["leases"]
+  # Never log Secret contents.
+  - level: Metadata
+    resources:
+      - group: ""
+        resources: ["secrets", "configmaps"]
+  # Everything else (create, update, delete, exec, ...) with metadata only.
+  - level: Metadata

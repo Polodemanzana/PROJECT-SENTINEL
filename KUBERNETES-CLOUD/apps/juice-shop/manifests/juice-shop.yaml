@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: juice-shop
+  labels: {app: juice-shop}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: juice-shop}
+  template:
+    metadata:
+      labels: {app: juice-shop}
+    spec:
+      containers:
+        - name: juice-shop
+          image: bkimminich/juice-shop:v19.1.1
+          ports:
+            - containerPort: 3000
+          resources:
+            requests: {cpu: 50m, memory: 192Mi}
+            limits: {memory: 512Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+          readinessProbe:
+            httpGet: {path: /, port: 3000}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: juice-shop
+spec:
+  selector: {app: juice-shop}
+  ports:
+    - port: 80
+      targetPort: 3000

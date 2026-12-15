@@ -30,6 +30,7 @@ Reference document for Prometheus, Grafana, and Loki in the PROJECT SENTINEL Kub
 | Date | Component/topic | Installed version | Source consulted | Result / notes |
 |---|---|---|---|---|
 | 15/12/2026 | Loki deployment and log collector | Pending deployment | Loki monolithic Helm docs, Loki 3.5 release notes, Promtail page, Grafana community | Loki monolithic + Grafana Alloy selected; Promtail discarded (EOL). |
+| 15/12/2026 | Monitoring profile in staging | kube-prometheus-stack 96.2.2; Loki chart 22.1.1 (Loki 3.7.11); Alloy chart 1.17.0 | Chart default values of each chart | Loki monolithic needs `read`, `write` and `backend` replicas set to 0. All Prometheus targets up and Loki receives logs from every namespace. Adds about 1.3 GB RAM, so it is optional in `dev`. |
 
 ---
 The sources above are technical references. Final configurations and results must be documented in the relevant installation and evidence sections of the repository.

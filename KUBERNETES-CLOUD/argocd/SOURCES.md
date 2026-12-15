@@ -32,6 +32,7 @@ Reference document for the GitOps deployment of the Kubernetes components within
 | Date | Component/topic | Installed version | Source consulted | Result / notes |
 |---|---|---|---|---|
 | 15/12/2026 | GitOps layout with app of apps and Kustomize overlays | Pending deployment | Argo CD cluster bootstrapping, hendrikmaus/argo-cd-app-of-apps, CNCF blog | Root Application per environment and sync waves selected. |
+| 15/12/2026 | Argo CD installation and app of apps | Chart argo/argo-cd 10.20.12 (Argo CD v3.6.6) | Argo CD chart default values; cluster bootstrapping documentation | Installed without Dex and notifications; Application health check added so sync waves wait for child apps. Known issue: after adding new CRDs to a running cluster the application controller must be restarted. |
 
 ---
 The sources above are technical references. Final configurations and results must be documented in the relevant installation and evidence sections of the repository.

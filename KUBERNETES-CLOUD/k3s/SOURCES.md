@@ -38,6 +38,7 @@ Complete this log whenever a source is used for a specific installation, change,
 |---|---|---|---|---|
 | 15/12/2026 | Cluster topology and HA requirements | Pending deployment | K3s requirements and HA embedded etcd (docs.k3s.io and SUSE mirror) | Chosen topology: 1 server + 2 agents; HA documented as optional. |
 | 15/12/2026 | Local staging tooling (Windows laptop) | k3d 5.9.0 (K3s v1.35.5-k3s1); kubectl 1.37.4; Helm 4.3.3; Docker Desktop 4.102.0 | — (installed with winget) | Tools installed. Docker Desktop needed WSL, which was installed after a pending Windows reboot. WSL limited to 5 GB RAM / 4 CPU because the laptop has 16 GB RAM. |
+| 15/12/2026 | k3d staging cluster and API audit log | k3d 5.9.0; K3s v1.35.5-k3s1 | K3s requirements; `k3s/staging/k3d-staging.yaml` | Single-node staging created with `staging.ps1`; audit log verified at `/var/log/kubernetes/audit.log`. With every component enabled the 5 GB WSL VM swapped and the API server timed out, so monitoring became an optional profile in `dev`. |
 
 ---
 The sources above are technical references. Final configurations, executed commands, IP addresses, enabled ports, and results must be documented in the relevant installation and evidence sections of the repository.

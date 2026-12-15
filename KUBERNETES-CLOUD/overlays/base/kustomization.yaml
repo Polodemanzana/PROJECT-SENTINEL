@@ -1,0 +1,9 @@
+# Every Argo CD Application of the Kubernetes block. Production values live in each component folder.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../kyverno
+  - ../../monitoring
+  - ../../falco
+  - ../../trivy
+  - ../../apps/juice-shop

@@ -34,6 +34,7 @@ Reference document for deploying Falco on K3s and forwarding its events to the P
 |---|---|---|---|---|
 | 15/12/2026 | Falco on K3s (containerd socket) | Pending deployment | Falco v0.38/v0.40 environments pages and chart README | Socket path confirmed; Helm value name must be checked against the chart version. |
 | 15/12/2026 | Falco → Wazuh forwarding | Pending deployment | Wazuh blog and sochub/falco-wazuh | File + Wazuh agent method selected; no Falcosidekick output for Wazuh found. |
+| 15/12/2026 | Falco deployment in staging | Chart falcosecurity/falco 9.2.2 (Falco 0.45.2), modern eBPF driver | [Falco chart values](https://github.com/falcosecurity/charts/blob/master/charts/falco/values.yaml) | The K3s socket is already in the chart default CRI list. JSON file output validated (`Read sensitive file untrusted` after reading `/etc/shadow`). Falcosidekick left disabled until the Shuffle URL exists. |
 
 ---
 The sources above are technical references. Final configurations and results must be documented in the relevant installation and evidence sections of the repository.
