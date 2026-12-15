@@ -1,0 +1,110 @@
+<!-- PROJECT SENTINEL | Linux file integrity and critical configuration
+     Original source file: linux/linux_integrity.xml
+     Load order: 06 of 16
+     Wazuh target: 4.14.x
+-->
+<group name="custom_sentinel,">
+
+<rule id="100501" level="8">
+    <if_sid>550</if_sid>
+    <field name="file" type="pcre2">^/etc/passwd$</field>
+    <description>FIM: /etc/passwd modified</description>
+    <mitre>
+      <id>T1098</id>
+      <id>T1565.001</id>
+    </mitre>
+    <group>linux,linux_integrity,syscheck,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100502" level="10">
+    <if_sid>550</if_sid>
+    <field name="file" type="pcre2">^/etc/shadow$</field>
+    <description>FIM: /etc/shadow modified</description>
+    <mitre>
+      <id>T1098</id>
+      <id>T1565.001</id>
+    </mitre>
+    <group>linux,linux_integrity,syscheck,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100503" level="8">
+    <if_sid>550</if_sid>
+    <field name="file" type="pcre2">^/etc/g(?:roup|shadow)$</field>
+    <description>FIM: /etc/group or /etc/gshadow modified</description>
+    <mitre>
+      <id>T1098</id>
+    </mitre>
+    <group>linux,linux_integrity,syscheck,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100505" level="10">
+    <if_sid>550, 554</if_sid>
+    <field name="file" type="pcre2">^/etc/sudoers(?:\.d/.*)?$</field>
+    <description>FIM: sudoers configuration added or modified</description>
+    <mitre>
+      <id>T1548.003</id>
+    </mitre>
+    <group>linux,linux_integrity,syscheck,privilege_escalation,custom_sentinel,</group>
+  </rule>
+
+  <!-- No direct MITRE technique mapping; it detects configuration tampering for review. -->
+  <rule id="100507" level="6">
+    <if_sid>550, 554</if_sid>
+    <field name="file" type="pcre2">^/etc/ssh/sshd_config$</field>
+    <description>FIM: SSH server configuration added or modified</description>
+    <group>linux,linux_integrity,syscheck,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100509" level="10">
+    <if_sid>550, 554</if_sid>
+    <field name="file" type="pcre2">^/etc/audit/(?:auditd\.conf|audit\.rules|rules\.d/[^/]+)$</field>
+    <description>FIM: Linux audit daemon configuration added or modified</description>
+    <mitre>
+      <id>T1562.001</id>
+    </mitre>
+    <group>linux,linux_integrity,syscheck,defense_evasion,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100511" level="10">
+    <if_sid>553</if_sid>
+    <field name="file" type="pcre2">^/etc/(?:passwd|shadow|group|gshadow|sudoers|ssh/sshd_config)$</field>
+    <description>FIM: critical authentication file deleted</description>
+    <mitre>
+      <id>T1070.004</id>
+      <id>T1562.001</id>
+    </mitre>
+    <group>linux,linux_integrity,syscheck,defense_evasion,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100513" level="8">
+    <if_sid>550</if_sid>
+    <field name="file" type="pcre2">^/etc/(?:passwd|shadow|group|gshadow|sudoers(?:\.d/.*)?|ssh/sshd_config)$</field>
+    <field name="changed_fields" type="pcre2">^permission$</field>
+    <description>FIM: permission change on a critical system file</description>
+    <mitre>
+      <id>T1222.002</id>
+    </mitre>
+    <group>linux,linux_integrity,syscheck,defense_evasion,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100515" level="6">
+    <if_sid>550, 554</if_sid>
+    <field name="file" type="pcre2">^/etc/hosts$</field>
+    <description>FIM: /etc/hosts modified or added</description>
+    <mitre>
+      <id>T1565.001</id>
+    </mitre>
+    <group>linux,linux_integrity,syscheck,custom_sentinel,</group>
+  </rule>
+
+  <rule id="100517" level="10">
+    <if_sid>550, 554</if_sid>
+    <field name="file" type="pcre2">^/var/ossec/etc/ossec\.conf$</field>
+    <description>FIM: Wazuh agent configuration modified or added</description>
+    <mitre>
+      <id>T1562.001</id>
+    </mitre>
+    <group>linux,linux_integrity,syscheck,defense_evasion,custom_sentinel,</group>
+  </rule>
+
+</group>
