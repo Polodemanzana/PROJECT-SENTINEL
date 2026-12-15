@@ -10,7 +10,7 @@ Reference document for designing, deploying, configuring, integrating, and valid
 |---|---|---|
 | Official documentation | [Suricata Documentation](https://docs.suricata.io/en/latest/) | Main technical reference. |
 | Introduction | [What is Suricata?](https://docs.suricata.io/en/latest/what-is-suricata.html) | Understand Suricata's role as an IDS, IPS, and network security monitoring engine. |
-| User guide | [User Guide](https://docs.suricata.io/en/latest/userguide/index.html) | Main configuration and operation reference. |
+| User guide | [User Guide](https://docs.suricata.io/en/latest/) | Main configuration and operation reference. |
 | Architecture and modes | [Running Suricata](https://docs.suricata.io/en/latest/manpages/suricata.html) | Review operating modes and execution options. |
 
 ## 2. Installation and Configuration
@@ -21,7 +21,7 @@ Reference document for designing, deploying, configuring, integrating, and valid
 | Quick start | [Quickstart](https://docs.suricata.io/en/latest/quickstart.html) | Perform an initial deployment and validation. |
 | Configuration | [Configuration](https://docs.suricata.io/en/latest/configuration/suricata-yaml.html) | Configure network interfaces, HOME_NET, outputs, and detection settings. |
 | Command-line options | [Suricata man page](https://docs.suricata.io/en/latest/manpages/suricata.html) | Check supported command-line parameters. |
-| Troubleshooting | [Troubleshooting](https://docs.suricata.io/en/latest/troubleshooting.html) | Diagnose startup, capture, and rule-loading issues. |
+| Troubleshooting | [Suricata community forum](https://forum.suricata.io/) | Diagnose startup, capture, and rule-loading issues. |
 
 ## 3. Rules and Detection
 

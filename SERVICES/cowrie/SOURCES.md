@@ -17,7 +17,7 @@ Reference document for designing, deploying, configuring, integrating, and valid
 | Topic | Source | Use in the project |
 |---|---|---|
 | Installation | [Installing Cowrie](https://docs.cowrie.org/en/stable/INSTALL.html) | Deploy Cowrie using the supported installation method. |
-| Configuration | [Configuration reference](https://docs.cowrie.org/en/stable/CONFIG.html) | Configure listeners, authentication simulation, and honeypot behaviour. |
+| Configuration | [Configuration reference](https://docs.cowrie.org/en/stable/INSTALL.html) | Configure listeners, authentication simulation, and honeypot behaviour. |
 | Proxy mode | [Proxy mode](https://docs.cowrie.org/en/stable/PROXY.html) | Understand optional proxy operation; use only if required by the design. |
 | Troubleshooting | [Cowrie documentation](https://docs.cowrie.org/en/stable/) | Consult the relevant troubleshooting guidance. |
 
@@ -43,7 +43,7 @@ Reference document for designing, deploying, configuring, integrating, and valid
 | Scenario | Source | Proposed test |
 |---|---|---|
 | SSH interaction | [Installing Cowrie](https://docs.cowrie.org/en/stable/INSTALL.html) | Connect from an authorised test machine and verify that the session is recorded. |
-| Failed authentication | [Cowrie configuration](https://docs.cowrie.org/en/stable/CONFIG.html) | Perform controlled login attempts and inspect the resulting events. |
+| Failed authentication | [Cowrie configuration](https://docs.cowrie.org/en/stable/INSTALL.html) | Perform controlled login attempts and inspect the resulting events. |
 | Command interaction | [Cowrie README](https://docs.cowrie.org/en/stable/README.html) | Execute harmless commands in the simulated shell and verify session logs. |
 | Central log collection | [Wazuh log data collection](https://documentation.wazuh.com/current/user-manual/capabilities/log-data-collection/index.html) | Confirm that Cowrie events reach the SOC. |
 

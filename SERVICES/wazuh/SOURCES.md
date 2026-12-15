@@ -23,9 +23,9 @@ Reference document for designing, deploying, administering, integrating, and val
 | All-in-One quickstart | [Quickstart](https://documentation.wazuh.com/current/quickstart.html) | Lab installation with all central components on a single server. |
 | Full guide | [Installation guide](https://documentation.wazuh.com/current/installation-guide/index.html) | Step-by-step installation, distributed deployments, and agents. |
 | Requirements | [Quickstart — requirements](https://documentation.wazuh.com/current/quickstart.html) | Check CPU, RAM, storage, and supported operating systems before expanding the lab. |
-| Upgrades | [Upgrade guide](https://documentation.wazuh.com/current/upgrade-guide/index.html) | Upgrade central components and agents in a controlled manner. |
-| Backups | [Backup guide](https://documentation.wazuh.com/current/user-manual/backup/index.html) | Back up and restore central components and agents. |
-| Troubleshooting | [Troubleshooting](https://documentation.wazuh.com/current/user-manual/troubleshooting/index.html) | Diagnose installation, communication, and service issues. |
+| Upgrades | [Upgrade guide](https://documentation.wazuh.com/4.14/upgrade-guide/index.html) | Upgrade central components and agents in a controlled manner. |
+| Backups | [Backup guide](https://documentation.wazuh.com/4.14/migration-guide/index.html) | Back up and restore central components and agents. |
+| Troubleshooting | [Troubleshooting — agent enrollment](https://documentation.wazuh.com/4.14/user-manual/agent/agent-enrollment/troubleshooting.html) | Diagnose installation, communication, and service issues. |
 
 ## 3. Windows/Linux Agents and Endpoints
 
@@ -55,15 +55,15 @@ Reference document for designing, deploying, administering, integrating, and val
 
 | Topic | Source | Use in the project |
 |---|---|---|
-| Analysis engine | [Data analysis](https://documentation.wazuh.com/current/user-manual/ruleset/index.html) | Understand the collection, decoding, rule evaluation, and alert-generation workflow. |
-| Rules | [Rules](https://documentation.wazuh.com/current/user-manual/ruleset/rules/index.html) | Review existing rules and create custom rules for the attack scenarios. |
-| Custom rules | [Custom rules](https://documentation.wazuh.com/current/user-manual/ruleset/rules/custom.html) | Create and store custom detection rules without modifying the vendor ruleset. |
-| XML rule syntax | [Rules syntax](https://documentation.wazuh.com/current/user-manual/ruleset/ruleset-xml-syntax/rules.html) | Reference for rule IDs, levels, parent conditions, fields, groups, descriptions, and matching expressions. |
-| Decoders | [Decoders](https://documentation.wazuh.com/current/user-manual/ruleset/decoders/index.html) | Interpret logs from services and external tools. |
-| Custom decoders | [Custom decoders](https://documentation.wazuh.com/current/user-manual/ruleset/decoders/custom.html) | Create or adapt decoders when the default decoders do not extract the required fields. |
-| Rule testing | [Testing decoders and rules](https://documentation.wazuh.com/current/user-manual/ruleset/testing.html) | Validate decoders and rules against sample events before deploying them. |
+| Analysis engine | [Data analysis](https://documentation.wazuh.com/4.14/user-manual/ruleset/index.html) | Understand the collection, decoding, rule evaluation, and alert-generation workflow. |
+| Rules | [Rules](https://documentation.wazuh.com/4.14/user-manual/ruleset/rules/index.html) | Review existing rules and create custom rules for the attack scenarios. |
+| Custom rules | [Custom rules](https://documentation.wazuh.com/4.14/user-manual/ruleset/rules/custom.html) | Create and store custom detection rules without modifying the vendor ruleset. |
+| XML rule syntax | [Rules syntax](https://documentation.wazuh.com/4.14/user-manual/ruleset/ruleset-xml-syntax/rules.html) | Reference for rule IDs, levels, parent conditions, fields, groups, descriptions, and matching expressions. |
+| Decoders | [Decoders](https://documentation.wazuh.com/4.14/user-manual/ruleset/decoders/index.html) | Interpret logs from services and external tools. |
+| Custom decoders | [Custom decoders](https://documentation.wazuh.com/4.14/user-manual/ruleset/decoders/custom.html) | Create or adapt decoders when the default decoders do not extract the required fields. |
+| Rule testing | [Testing decoders and rules](https://documentation.wazuh.com/4.14/user-manual/ruleset/testing.html) | Validate decoders and rules against sample events before deploying them. |
 | Logtest command | [wazuh-logtest reference](https://documentation.wazuh.com/current/user-manual/reference/tools/wazuh-logtest.html) | Command-line options for checking rule matches and debugging. |
-| MITRE ATT&CK | [MITRE ATT&CK mapping](https://documentation.wazuh.com/current/user-manual/ruleset/mitre.html) | Map alerts and detected techniques to MITRE ATT&CK. |
+| MITRE ATT&CK | [MITRE ATT&CK mapping](https://documentation.wazuh.com/4.14/user-manual/ruleset/mitre.html) | Map alerts and detected techniques to MITRE ATT&CK. |
 
 **Custom ruleset note:** the PROJECT SENTINEL Linux, Windows, and correlation rules are maintained as project files. For the installed Wazuh 4.14.10 legacy ruleset, deployment and testing must follow the matching 4.x documentation and the instructions in the project rules README. Do not edit vendor files under `/var/ossec/ruleset/rules/`; use `/var/ossec/etc/rules/` for custom rules. The documentation under `/current/` can evolve, so check version-specific compatibility before applying instructions.
 
@@ -74,11 +74,11 @@ Reference document for designing, deploying, administering, integrating, and val
 | REST API | [Wazuh server API](https://documentation.wazuh.com/current/user-manual/api/index.html) | Query alerts, agents, status, and inventory, and manage actions from the custom dashboard. |
 | Endpoint reference | [API reference](https://documentation.wazuh.com/current/user-manual/api/reference.html) | Review available parameters and operations. |
 | External API integration | [External API integration](https://documentation.wazuh.com/current/user-manual/manager/integration-with-external-apis.html) | Configure Wazuh Integrator to forward selected alerts to external services. |
-| Integration configuration | [integration — ossec.conf reference](https://documentation.wazuh.com/current/user-manual/reference/ossec-conf/integration.html) | Reference for the `<integration>` block, filters, JSON alert format, and custom integration naming. |
+| Integration configuration | [integration — ossec.conf reference](https://documentation.wazuh.com/4.14/user-manual/reference/ossec-conf/integration.html) | Reference for the `<integration>` block, filters, JSON alert format, and custom integration naming. |
 | Custom integration scripts | [External API integration — custom integration](https://documentation.wazuh.com/current/user-manual/manager/integration-with-external-apis.html) | Follow the Wazuh requirements for script location, executable permissions, ownership, interpreter line, arguments, and JSON alert parsing. |
 | Shuffle integration | [Wazuh — Shuffle integration](https://documentation.wazuh.com/current/user-manual/manager/integration-with-external-apis.html#shuffle) | Send alerts to SOAR workflows through a webhook. |
 | MISP integration | [Threat hunting](https://documentation.wazuh.com/current/getting-started/use-cases/threat-hunting.html) | Reference for enriching alerts with indicators of compromise. |
-| Network IDS integration | [Network IDS integration](https://documentation.wazuh.com/current/proof-of-concept-guide/integrate-network-ids.html) | Incorporate events from IDS tools into Wazuh analysis. |
+| Network IDS integration | [Network IDS integration](https://documentation.wazuh.com/4.14/proof-of-concept-guide/integrate-network-ids-suricata.html) | Incorporate events from IDS tools into Wazuh analysis. |
 
 **PROJECT SENTINEL email integration:** the custom script `custom-gmail-html` is configured as a Wazuh custom integration and receives an alert JSON file from the Integrator. It filters for level 15 or higher and sends a multipart plain-text/HTML email through Gmail SMTP. The Gmail SMTP transport and Python implementation references are recorded in `SERVICES/python/SOURCES.md`. The real SMTP credentials are stored outside the repository in `/var/ossec/etc/email-notifier.env` and must never be committed.
 
@@ -86,13 +86,13 @@ Reference document for designing, deploying, administering, integrating, and val
 
 | Use case | Source | Proposed test |
 |---|---|---|
-| Brute force | [Detecting a brute-force attack](https://documentation.wazuh.com/current/proof-of-concept-guide/detecting-brute-force-attack.html) | Generate controlled failed authentication attempts and verify the alert. |
-| File modification | [FIM use cases](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/use-cases.html) | Modify a monitored file and verify the event. |
+| Brute force | [Detecting a brute-force attack](https://documentation.wazuh.com/4.14/proof-of-concept-guide/detect-brute-force-attack.html) | Generate controlled failed authentication attempts and verify the alert. |
+| File modification | [FIM use cases](https://documentation.wazuh.com/4.14/user-manual/capabilities/file-integrity/use-cases/index.html) | Modify a monitored file and verify the event. |
 | Vulnerability detection | [Vulnerability detection](https://documentation.wazuh.com/current/user-manual/capabilities/vulnerability-detection/index.html) | Check the inventory and reported vulnerabilities. |
-| IDS integration | [Network IDS integration](https://documentation.wazuh.com/current/proof-of-concept-guide/integrate-network-ids.html) | Send IDS events and verify their analysis in Wazuh. |
-| Suspicious command execution | [Monitoring execution of malicious commands](https://documentation.wazuh.com/current/proof-of-concept-guide/monitoring-malicious-commands.html) | Run non-destructive test commands and verify detection. |
-| Automated response | [Active Response use cases](https://documentation.wazuh.com/current/user-manual/capabilities/active-response/active-response.html) | Validate a response in an isolated environment before connecting it to the firewall. |
-| Custom rule validation | [Testing decoders and rules](https://documentation.wazuh.com/current/user-manual/ruleset/testing.html) | Submit representative Linux and Windows log samples to `wazuh-logtest` and confirm the expected rule ID and level. |
+| IDS integration | [Network IDS integration](https://documentation.wazuh.com/4.14/proof-of-concept-guide/integrate-network-ids-suricata.html) | Send IDS events and verify their analysis in Wazuh. |
+| Suspicious command execution | [Monitoring execution of malicious commands](https://documentation.wazuh.com/4.14/proof-of-concept-guide/audit-commands-run-by-user.html) | Run non-destructive test commands and verify detection. |
+| Automated response | [Active Response use cases](https://documentation.wazuh.com/4.14/user-manual/capabilities/active-response/ar-use-cases/index.html) | Validate a response in an isolated environment before connecting it to the firewall. |
+| Custom rule validation | [Testing decoders and rules](https://documentation.wazuh.com/4.14/user-manual/ruleset/testing.html) | Submit representative Linux and Windows log samples to `wazuh-logtest` and confirm the expected rule ID and level. |
 | Custom email notification | [Custom integration documentation](https://documentation.wazuh.com/current/user-manual/manager/integration-with-external-apis.html) | Verify the script manually with a sample alert, then generate a qualifying Wazuh alert and confirm Integrator execution and email delivery. |
 
 ## 8. Official Repositories and Community
