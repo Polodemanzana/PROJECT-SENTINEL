@@ -1,5 +1,7 @@
 # Enterprise Infrastructure
 
+- [`VM-INVENTORY.md`](VM-INVENTORY.md): central inventory of project virtual machines, roles, resources, networks, and deployment status.
+
 Build the fictional enterprise and its virtualised foundation.
 
 - `proxmox/`: hypervisor, storage, bridges, and virtual networks.
