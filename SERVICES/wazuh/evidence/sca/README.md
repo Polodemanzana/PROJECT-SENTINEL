@@ -30,7 +30,6 @@ Check **27003** reports that the minimum password length setting does not meet t
 ## Evidence files
 
 - [SCA policy overview](sca-windows-server-2022-overview.webp)
-- [Expanded check details](sca-windows-server-2022-check-details.webp)
 
 ## Reproduction
 
