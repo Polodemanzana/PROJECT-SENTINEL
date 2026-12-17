@@ -1,6 +1,6 @@
 # Suricata — Network IDS/IPS
 
-Suricata is the signature-based network detection component of PROJECT SENTINEL. It inspects traffic delivered to the dedicated network sensor and produces structured security events.
+Suricata is the signature-based network detection component of PROJECT SENTINEL. It inspects traffic delivered to the network sensor and produces structured security events.
 
 ## Role in the project
 
@@ -9,25 +9,25 @@ Suricata is the signature-based network detection component of PROJECT SENTINEL.
 - Provide network detection evidence to the central Wazuh SIEM.
 - Operate initially in passive IDS mode. Inline IPS/blocking is a later, separately approved phase.
 
-## Planned deployment
+## Deployment context
 
-Suricata is planned as an independent container on VM 03 – NET-SENSOR-01, alongside Zeek. The VM will have a management NIC and a separate capture NIC connected to a deliberately mirrored traffic source.
+Suricata will run as an independent service/container on the shared VM **NET-SENSOR-01**, alongside Zeek. The VM, interfaces, and packet-mirroring path are documented in [Network Sensor Infrastructure](../../INFRASTRUCTURE/network-sensor/README.md).
 
-A standard Proxmox bridge connection does not by itself guarantee visibility of all VLAN traffic. The mirroring path must be designed and tested before Suricata configuration is finalised.
+## Configuration and implementation
 
-## Configuration decisions pending
+The following details belong in this service folder as implementation progresses:
 
-- Capture interface name and mirrored VLAN/segment.
-- HOME_NET values from the approved addressing plan.
-- Trusted container image/build and pinned release.
+- Trusted image/build and pinned release.
+- Capture interface and HOME_NET values from the approved addressing plan.
 - EVE event types and persistent log path.
 - Ruleset source, update policy, and version.
-- Wazuh agent rollout and log collection path.
+- Container capabilities/network mode and least-privilege requirements.
+- Configuration validation, test alerts, and operational evidence.
 
 ## Validation criteria
 
 1. Suricata starts successfully and loads its rules.
-2. The capture interface receives expected mirrored traffic.
+2. It receives the expected mirrored traffic.
 3. EVE JSON contains valid events.
 4. An authorised test produces the expected alert.
 5. Capture drops and resource usage are recorded.
@@ -35,9 +35,8 @@ A standard Proxmox bridge connection does not by itself guarantee visibility of 
 
 ## Related documentation
 
-- [Central network sensor design](../network-monitoring/README.md)
-- [Deployment plan](../network-monitoring/DEPLOYMENT-PLAN.md)
-- [Wazuh integration plan](../network-monitoring/INTEGRATION.md)
-- [Technical sources](SOURCES.md)
+- [Network sensor VM and capture network](../../INFRASTRUCTURE/network-sensor/README.md)
+- [Suricata and Zeek event integration](../../INTEGRATION/network-sensor.md)
+- [Suricata technical sources](SOURCES.md)
 
 **Status:** design documented; installation and validation pending.

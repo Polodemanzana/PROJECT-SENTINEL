@@ -10,15 +10,22 @@ Zeek complements Suricata rather than replacing it:
 - Zeek provides connection and protocol metadata, including DNS, HTTP, TLS, and other supported activity.
 - Wazuh provides central collection, correlation, alerting, and investigation.
 
-## Planned deployment
+## Deployment context
 
-Zeek is planned as an independent container on VM 03 – NET-SENSOR-01, sharing the sensor's mirrored traffic source with Suricata. The final container networking and packet-capture permissions must be tested before deployment is considered complete.
+Zeek will run as an independent service/container on the shared VM **NET-SENSOR-01**, using the same mirrored traffic source as Suricata. The VM, interfaces, and packet-mirroring path are documented in [Network Sensor Infrastructure](../../INFRASTRUCTURE/network-sensor/README.md).
 
-The Zeek project publishes official Docker images. The final release will be pinned after compatibility and capture tests.
+## Configuration and implementation
 
-## Initial log selection
+The following details belong in this service folder as implementation progresses:
 
-The initial validation will focus on connection records and selected protocol logs (for example, DNS, HTTP, TLS/SSL, and notice). JSON output is preferred for straightforward Wazuh collection. If TSV output is retained, the collection method must match that format.
+- Official/trusted image and pinned release.
+- Capture interface and required packet-capture capabilities.
+- Initial log selection (connection, DNS, HTTP, TLS/SSL, notice).
+- JSON output where appropriate for Wazuh collection.
+- Persistent log paths, timestamps, rotation, and resource measurements.
+- Configuration validation and test evidence.
+
+If Zeek writes TSV, the collection method must match that format; do not label TSV as JSON.
 
 ## Validation criteria
 
@@ -31,9 +38,8 @@ The initial validation will focus on connection records and selected protocol lo
 
 ## Related documentation
 
-- [Central network sensor design](../network-monitoring/README.md)
-- [Deployment plan](../network-monitoring/DEPLOYMENT-PLAN.md)
-- [Wazuh integration plan](../network-monitoring/INTEGRATION.md)
-- [Technical sources](SOURCES.md)
+- [Network sensor VM and capture network](../../INFRASTRUCTURE/network-sensor/README.md)
+- [Suricata and Zeek event integration](../../INTEGRATION/network-sensor.md)
+- [Zeek technical sources](SOURCES.md)
 
 **Status:** design documented; installation and validation pending.
