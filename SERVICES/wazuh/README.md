@@ -42,6 +42,7 @@ Wazuh is one part of the SOC architecture: it focuses on endpoint security monit
 ## Documentation in this folder
 
 - [SOURCES.md](SOURCES.md): official documentation and reference links for Wazuh architecture, installation, agents, capabilities, rules, APIs, integrations, and practical tests.
+- [SCA evidence](evidence/sca/README.md): captured CIS policy assessment results for Windows Server 2022.
 - Keep the documentation references aligned with the Wazuh version installed in the lab.
 - Record the actual commands, configuration, evidence, and issues in the relevant installation and implementation documents.
 
@@ -59,7 +60,7 @@ Document at least the following:
 
 ## Installation and Deployment
 
-- [Wazuh Installation Guide (PDF)](INSTALLATION.pdf)
+- [Wazuh Deployment Report (PDF)](PROJECT%20SENTINEL%20%E2%80%93%20Desplegament%20de%20Wazuh.pdf)
 - [Official Documentation and Sources](SOURCES.md)
 
 Installation and validation screenshots are available in
