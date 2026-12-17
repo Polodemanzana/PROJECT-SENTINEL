@@ -115,6 +115,19 @@ Reference document for designing, deploying, administering, integrating, and val
 8. For each change, record the date, version, source consulted, configuration applied, evidence, result, and issues.
 9. Keep custom rule files, test cases, integration scripts, and evidence under version control; never include live credentials or secrets.
 
+## 11. Agent Availability, Inventory, and Container Deployment
+
+| Topic | Source | Use in the project |
+|---|---|---|
+| Agent status and management | [Wazuh agent management](https://documentation.wazuh.com/current/user-manual/agent/index.html) | Review agent registration, status, connectivity, and lifecycle. |
+| Agent connection and enrolment | [Agent enrollment](https://documentation.wazuh.com/current/user-manual/agent/agent-enrollment/index.html) | Configure secure enrolment and troubleshoot endpoint connectivity. |
+| Agent configuration | [Centralized agent configuration](https://documentation.wazuh.com/current/user-manual/reference/centralized-configuration.html) | Apply role-based shared settings without editing every endpoint independently. |
+| System inventory | [System inventory / Syscollector](https://documentation.wazuh.com/current/user-manual/capabilities/system-inventory/index.html) | Verify collected OS, package, process, and network-interface inventory. |
+| Container security | [Container security](https://documentation.wazuh.com/current/user-manual/capabilities/container-security/index.html) | Understand Wazuh container visibility and host/runtime monitoring options. |
+| Wazuh REST API | [Wazuh API reference](https://documentation.wazuh.com/current/user-manual/api/reference.html) | Query agent status and inventory for availability monitoring and the custom dashboard. |
+
+**PROJECT SENTINEL deployment note:** the current known agents are the local `siem` agent (ID `000`) and Windows Server domain controller `dc01` (ID `001`, previously confirmed Active). The planned endpoint/container inventory is maintained in [AGENTS.md](AGENTS.md). One agent per persistent container is the target where the container OS and runtime support it; minimal or immutable containers should instead be monitored through host/runtime logs. Availability monitoring must be validated end-to-end: disconnected status, generated notification, and recovery to Active are separate checks.
+
 ## 10. Consultation and Version Log
 
 Complete this log whenever a source is used for a specific installation, change, or test.
@@ -124,6 +137,8 @@ Complete this log whenever a source is used for a specific installation, change,
 | 24/11/2026 | Wazuh All-in-One installation on Ubuntu Server | Wazuh 4.14 | Official All-in-One installation documentation and Quickstart | Consulted during the Wazuh service installation. |
 | 24/11/2026 | Agent installation and enrolment on Windows Server AD | Wazuh 4.14 | Official Windows agent documentation | Consulted during installation of the AD agent. |
 | 15/12/2026 | Linux, Windows, and correlation custom rules | Wazuh 4.14.10 | Custom rules, XML rule syntax, custom decoders, and rule-testing documentation | Reviewed the official rule structure, custom rule storage, ID range guidance, decoder dependencies, and `wazuh-logtest` workflow. The generated project rules still require validation on the live lab Manager. |
+| 17/12/2026 | SCA on Windows Server 2022 and Ubuntu 24.04 | Wazuh 4.14.10 | SCA documentation and CIS policy evidence | Windows CIS Benchmark v2.0.0 dashboard evidence recorded (99 passed, 260 failed, 359 checks, 27% displayed score); Ubuntu 24.04 policy completion confirmed in Manager log. |
+| 17/12/2026 | Agent availability and endpoint/container rollout planning | Wazuh 4.14.10 | Agent management, agent enrolment, centralised configuration, system inventory, and API references | Documented known `siem` and `dc01` agents and created a planned rollout inventory. Availability alerts and remaining endpoint/container agents are not yet marked implemented. |
 | 15/12/2026 | Gmail email notification through Wazuh Integrator | Wazuh 4.14.10; Python 3.12 | Wazuh external API/custom integration and `ossec.conf` integration references; Python SMTP references are recorded in `SERVICES/python/SOURCES.md` | Implemented the `custom-gmail-html` integration and reported successful manual email delivery. Automatic execution from a qualifying live Wazuh alert should be evidenced separately. |
 
 ---

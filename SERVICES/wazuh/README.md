@@ -27,7 +27,8 @@ Wazuh works through a central server that receives data from agents installed on
 - **File Integrity Monitoring (FIM):** detects changes to monitored files and directories, such as creation, modification, or deletion.
 - **Security Configuration Assessment (SCA):** checks endpoint configurations against security policies and identifies possible weaknesses.
 - **Vulnerability detection:** identifies known vulnerabilities in software installed on monitored endpoints, based on collected inventory information.
-- **System inventory:** collects information about endpoints, such as operating-system details, installed packages, processes, and network-related data.
+- **System inventory / Syscollector:** collects operating-system details, installed packages, processes, network interfaces, and other endpoint inventory data.
+- **Agent availability monitoring:** detects agents that become disconnected or stop reporting, helping identify loss of endpoint visibility.
 - **Rules and decoders:** interpret incoming events and determine whether they match known or custom detection conditions.
 - **Active Response:** executes configured actions in response to selected alerts. In this project, any automated response will be tested in a controlled environment before being connected to infrastructure such as OPNsense.
 - **REST API:** allows other components and the custom PROJECT SENTINEL dashboard to retrieve Wazuh information and interact with the platform.
@@ -35,7 +36,7 @@ Wazuh works through a central server that receives data from agents installed on
 
 ## Role in PROJECT SENTINEL
 
-Wazuh provides endpoint monitoring and centralised security-event analysis for the simulated enterprise. It will monitor the Windows Server domain controller, Windows clients, and Linux servers. Its alerts and agent information will also contribute to the wider SOC workflow, incident management, automation, and the custom project dashboard.
+Wazuh provides endpoint monitoring and centralised security-event analysis for the simulated enterprise. It will monitor the Windows Server domain controller, Windows clients, Linux servers, and selected persistent service containers. Its alerts and agent information will also contribute to the wider SOC workflow, incident management, automation, and the custom project dashboard.
 
 Wazuh is one part of the SOC architecture: it focuses on endpoint security monitoring and event analysis, while other tools provide network detection, threat intelligence, incident management, orchestration, and visualisation.
 
@@ -43,6 +44,7 @@ Wazuh is one part of the SOC architecture: it focuses on endpoint security monit
 
 - [SOURCES.md](SOURCES.md): official documentation and reference links for Wazuh architecture, installation, agents, capabilities, rules, APIs, integrations, and practical tests.
 - [SCA evidence](evidence/sca/README.md): captured CIS policy assessment results for Windows Server 2022.
+- [Agent inventory and deployment plan](AGENTS.md): current agent status and planned endpoint/container rollout.
 - Keep the documentation references aligned with the Wazuh version installed in the lab.
 - Record the actual commands, configuration, evidence, and issues in the relevant installation and implementation documents.
 
@@ -52,7 +54,8 @@ Document at least the following:
 
 1. Installed Wazuh version and virtual-machine specifications.
 2. Status of the Wazuh Server/Manager, Indexer, and Dashboard services.
-3. Registration and connection status of Windows and Linux agents.
+3. Registration, connection status, and last activity of Windows and Linux agents.
+4. Agent-disconnection detection and notification test.
 4. Reception of endpoint events and generation of alerts.
 5. FIM, SCA, system inventory, and vulnerability-detection tests.
 6. External-source integrations and REST API tests.
